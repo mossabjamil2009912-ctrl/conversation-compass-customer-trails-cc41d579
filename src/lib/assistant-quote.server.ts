@@ -170,9 +170,14 @@ export async function assistantQuoteTurn(
   } else if (text && !["back", "reset"].includes(option ?? "")) {
     const local = simpleFacts(text, current.step.id);
     const bare = /^\d+(?:\.\d+)?$/.test(quoteText(text)) && current.step.fields.length === 1;
-    if (bare || wantsQuoteFile(text)) {
+    const studyOnly =
+      wantsStudy(text) &&
+      !local.length &&
+      text.length < 100 &&
+      !/\d|فاتور|استهلك|استهلاك|غير|عدل/.test(quoteText(text));
+    if (bare || wantsQuoteFile(text) || studyOnly) {
       incoming = local;
-      intent = wantsQuoteFile(text) ? "file" : "quote";
+      intent = studyOnly ? "study" : wantsQuoteFile(text) ? "file" : "quote";
     } else {
       const extracted = await extract(
         text,

@@ -38,7 +38,7 @@
 - [x] Connect conversational answers to the shared customer engine without changing its steps or eligibility.
 - [x] Generate the actual quote PDF when inputs are complete.
 - [x] Persist study request codes and provide the official WhatsApp handoff to 785588400.
-- [ ] Publish `/api/public/assistant-study`, apply the prepared branch to the existing n8n bot, verify an actual five-minute send, then enable `assistant_study_whatsapp_enabled`. The active workflow is deliberately unchanged until publishing; no automatic-send promise is shown meanwhile.
+- [ ] Apply the prepared study branch to the existing n8n bot, verify an actual five-minute send with an owner-approved test recipient, then enable `assistant_study_whatsapp_enabled`. The published endpoint is available; the active workflow remains unchanged and no automatic-send promise is shown meanwhile.
 - [x] Test the shared flow, missing inputs, HV eligibility, PDF, and study handoff.
 
 - Verified: 40 focused tests passed. Browser flow used current hidden customer steps, requested peak load, offered extras, downloaded the real quote PDF, generated/uploaded/downloaded the merged study PDF, and provided a code-prefilled WhatsApp link to 785588400. Multi-input extraction also exercised against live settings. Studies explicitly identify Sanaa reference data and automated estimates, not human field review.
@@ -46,8 +46,14 @@
 - Latest n8n execution confirms the receiving number is 967785588400. Final browser verification after the workspace move downloaded a 2-page quote and 13-page study with selectable text; newest build reports build OK. Actual WhatsApp sending remains untested and disabled until the endpoint is published and the prepared branch applied.
 
 ## Contextual assistant plan
-- [ ] Infer bill/residential and energy-or-diesel/commercial using live settings, understand numbers and retain missing inputs.
-- [ ] Persist bounded conversation context, route follow-ups, preserve product questions, and select suitable equipment automatically.
-- [ ] Reissue corrected quote PDFs without changing previous quotes/studies; retain early study requests.
-- [ ] Exercise rule tests and actual browser conversations, PDF downloads and corrections.
-- [ ] Verify published WhatsApp endpoint and n8n prerequisites; keep delivery disabled until actual receipt is tested.
+- [x] Infer bill/residential and energy-or-diesel/commercial using live settings, understand numbers and retain missing inputs.
+- [x] Persist bounded conversation context, route follow-ups, preserve product questions, and select suitable equipment automatically.
+- [x] Reissue corrected quote PDFs without changing previous quotes/studies; retain early study requests.
+- [x] Exercise rule tests and actual browser conversations, PDF downloads and corrections.
+- [x] Verify published WhatsApp endpoint and n8n prerequisites; keep delivery disabled until actual receipt is tested.
+- [ ] Apply/verify the study branch and actual five-minute WhatsApp receipt after the owner supplies an owned test recipient; delivery stays disabled while waiting.
+
+- Current verification: 60 focused tests passed. Actual browser checks covered bill→night→PDF, corrected bill/new quote, repeated PDF/same quote, product specification/manual follow-up, small-system 13-page study, commercial 300 monthly kWh, 100 daily kWh with HV skip, peak load, automatic equipment choice, extras consent and early study request fulfillment.
+- Published study endpoint authenticated probe returned a missing-code response; the active n8n v35 workflow has 69 nodes and no assistant-study branch. Prepared its branch in temporary storage only. GitHub and n8n were relinked and verified after the latest workspace move.
+- Mobile browser verification: one message containing bill + day/night ratio produced the PDF immediately; actual download and opening/closing the in-chat PDF viewer passed on a 390px phone viewport.
+- Full project test suite passed: 914 tests across 148 files; latest app check reports build OK.
