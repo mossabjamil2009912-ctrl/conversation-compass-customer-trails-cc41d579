@@ -8,21 +8,10 @@ export const Route = createFileRoute("/api/public/catalog-cover")({
       GET: async ({ request }) => {
         const id = new URL(request.url).searchParams.get("id") ?? "";
         if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("bad id", { status: 400 });
-        const { supabaseAdmin: sb } = await import("@/lib/db.server");
-        const { data: row } = await sb
-          .from("catalogs")
-          .select("cover_path")
-          .eq("id", id)
-          .maybeSingle();
-        if (!row?.cover_path) return new Response("not found", { status: 404 });
-        const { data: blob } = await sb.storage.from("catalogs").download(row.cover_path);
-        if (!blob) return new Response("not found", { status: 404 });
-        return new Response(blob, {
-          headers: {
-            "Content-Type": blob.type || "image/jpeg",
-            "Cache-Control": "public, max-age=31536000, immutable",
-          },
-        });
+        const { remoteList } = await import("@/lib/catalog-remote.server");
+        const { catalogs } = await remoteList();
+        const cover = catalogs.find((c) => c.id === id)?.cover_url;
+        return cover ? Response.redirect(cover, 302) : new Response("not found", { status: 404 });
       },
     },
   },

@@ -31,3 +31,5 @@ use the editor.
 
 - ACTES keeps CRM, customer quotes, engineer services and station monitoring behind their existing server-owned access boundaries; imports use destination-generated Cloud clients and pinned TanStack versions. Why: every module must run on this project's managed infrastructure without weakening permissions.
 - Preserve the imported offline/PWA wrapper as the only app-worker registrar and keep preview/iframe registration disabled. Why: installed offline support must not serve stale editor previews.
+
+- Active catalog browsing, file selection, covers and assistant catalog metadata use `catalog-remote.server.ts` only; never merge the bundled library or run file-copy synchronization. Why: the owner requires direct use of the approved source.

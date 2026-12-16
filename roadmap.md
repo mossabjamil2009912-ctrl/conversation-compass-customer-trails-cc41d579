@@ -25,3 +25,11 @@
 ## Preserved source-data conditions and user decisions
 - Five reading rows and two daily rows whose stations were already absent from the export remain unchanged; no stations were invented for them.
 - Firebase re-linking and WhatsApp linking were declined by the user in the current workspace; neither is linked and no incoming-message destination was changed.
+
+## Current catalog request
+- [x] Use the approved catalog site directly for browsing and file links, with no file copying.
+- [x] Remove other-source catalog records and exclude the bundled library from active catalog paths.
+- [x] Verify source-only results and document any missing access to page text.
+
+- [ ] Full assistant page-text search awaits a read-only search/profile export from the source project; its current export exposes metadata and file links only.
+- Source-only verification: 418 live cards (65 catalogs + 353 documents); a source PDF rendered successfully, direct download/view links verified, seven source-rule tests plus eight picker tests passed. Deleted three unmatched catalog rows and their five chunks; 61 matching historical rows retained but not used for browsing.

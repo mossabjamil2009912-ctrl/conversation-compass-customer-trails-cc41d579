@@ -100,56 +100,14 @@ export const SYSTEM_RULES = `أنت المساعد الذكي لتطبيق ACTES
 - استخدم اسم المنتج العربي لا رمز الصنف الداخلي. إذا لم تجد المعلومة فقل باختصار إنها غير متاحة في البيانات المصرح بها؛ لا تعد بمعرفة كل شيء أو بدقة مطلقة.`;
 
 export async function buildMessages(messages: Msg[], knowledge = "") {
-  const db = await sb();
-  const { cats, profs } = await loadAll();
+  const { remoteList } = await import("./catalog-remote.server");
+  const { catalogs } = await remoteList();
   const userMsgs = messages.filter((m) => m.role === "user");
-  const last = brandAlias(userMsgs[userMsgs.length - 1]?.content ?? "");
-  const prev = brandAlias(userMsgs[userMsgs.length - 2]?.content ?? "");
-  const parts = last
-    .split(/\s+(?:و|مع|vs\.?|or|أو|او|and)\s+|،|,|\s+بين\s+/i)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 2)
-    .slice(0, 4);
-
-  // Numbers in the question (e.g. "سوليس 50") lock the answer to series whose range covers them.
-  const nums = (last.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => n > 0);
-  const fits = (title: string) => {
-    const m = title.match(/\((\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\)/);
-    if (!m || !nums.length) return true;
-    const lo = Number(m[1]),
-      hi = Number(m[2]);
-    return nums.some((n) => n >= lo && n <= hi);
-  };
-  const searches = [
-    db.rpc("search_catalog_chunks", { q: last, lim: 8 }),
-    ...(prev && !nums.length
-      ? [db.rpc("search_catalog_chunks", { q: `${prev} ${last}`, lim: 4 })]
-      : []),
-    ...(parts.length > 1
-      ? parts.map((p) => db.rpc("search_catalog_chunks", { q: p, lim: 4 }))
-      : []),
-  ];
-  const results = await Promise.all(searches);
-  const seen = new Set<string>();
-  const hits = results
-    .flatMap((r) => (r.data ?? []) as Hit[])
-    .filter((h) => {
-      const k = `${h.catalog_id}-${h.page}-${h.content.slice(0, 40)}`;
-      if (seen.has(k) || noisy(h.content) || !fits(h.title)) return false;
-      seen.add(k);
-      return true;
-    })
-    .slice(0, 14);
-
-  const profileText = cats
-    .filter((c) => fits(c.title))
-    .map((c) => {
-      const p = profs.get(c.id);
-      if (!p) return `[${c.title}] ${c.keywords}`;
-      return `[${c.title}] ${p.product_type ?? ""}\n${(p.specs ?? []).map((s) => `${s.model}: ${s.key_specs}`).join("\n")}`;
-    })
-    .join("\n\n");
-  const pages = hits.map((h) => `[${h.title}]\n${h.content}`).join("\n---\n");
+  const profileText = catalogs.map((c) =>
+    `[${c.title}] ${c.keywords}\n${c.description}`,
+  ).join("\n\n");
+  // The source export provides metadata, not page text. Never substitute local/legacy content.
+  const pages = "";
   const lang = /[\u0600-\u06FF]/.test(userMsgs[userMsgs.length - 1]?.content ?? "") ? "ar" : "en";
 
   const system = `${SYSTEM_RULES}
@@ -157,7 +115,7 @@ ${lang === "en" ? "Answer in ENGLISH (the user wrote in English), same short sty
 
 ${knowledge}
 
-ملفات المنتجات (مواصفات كل الموديلات):
+بيانات ملفات المنتجات من المصدر المعتمد (ليست نصوص الصفحات الكاملة):
 ${profileText || "(لا توجد كتالوجات بعد)"}
 
 مقتطفات من صفحات الكتالوجات تطابق السؤال:

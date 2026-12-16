@@ -17,7 +17,6 @@ import logoAsset from "@/assets/actes-logo.png.asset.json";
 const logo = logoAsset.url;
 import { listCatalogs, getCatalog } from "@/lib/catalogs.functions";
 import { offlineQuery } from "@/lib/offline-cache";
-import { loadCatalogPdf } from "@/lib/catalog-pdf-cache";
 import { PdfView } from "@/components/PdfView";
 import { CatalogAdmin } from "@/components/catalogs/CatalogAdmin";
 import { useBackLayer } from "@/lib/use-back-layer";
@@ -142,7 +141,7 @@ function Catalogs() {
         <div className="pointer-events-none absolute -top-10 left-[30%] h-48 w-1.5 rotate-[35deg] bg-primary" />
         {pw && (
           <button
-            onClick={() => setAdmin(true)}
+            onClick={() => window.open("https://catalog-project-compass.lovable.app", "_blank", "noopener,noreferrer")}
             aria-label="إدارة الكتالوجات"
             className="absolute left-3 top-3 rounded-lg p-2 opacity-70 hover:opacity-100"
           >
@@ -289,7 +288,10 @@ function Viewer({ id, onClose }: { id: string; onClose: () => void }) {
       dead = false;
     (async () => {
       if (c?.media_type && c.media_type !== "pdf") return;
-      const blob = await loadCatalogPdf(id, c?.file_url ?? null);
+      if (!c?.file_url) return;
+      // Temporary viewing only: never persist a copied catalog or reuse an old-source cached PDF.
+      const response = await fetch(c.file_url).catch(() => null);
+      const blob = response?.ok ? await response.blob() : null;
       if (dead) return;
       if (blob) {
         url = URL.createObjectURL(blob);
