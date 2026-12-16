@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797440765143,
+      "tag": "0000_import_actes_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797440786304,
+      "tag": "0001_import_user_team",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797440796413,
+      "tag": "0002_import_quote_origin",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797440806135,
+      "tag": "0003_import_study_message_schedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797440814886,
+      "tag": "0004_import_schema_label",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797440823395,
+      "tag": "0005_import_station_monitoring",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797440833734,
+      "tag": "0006_import_telemetry_and_delivery",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797440842435,
+      "tag": "0007_restore_telemetry_and_noc_functions",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797440853027,
+      "tag": "0008_align_station_record_requirements",
+      "breakpoints": true
+    }
+  ]
+}

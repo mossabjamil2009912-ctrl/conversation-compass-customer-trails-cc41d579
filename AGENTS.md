@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- ACTES keeps CRM, customer quotes, engineer services and station monitoring behind their existing server-owned access boundaries; imports use destination-generated Cloud clients and pinned TanStack versions. Why: every module must run on this project's managed infrastructure without weakening permissions.
+- Preserve the imported offline/PWA wrapper as the only app-worker registrar and keep preview/iframe registration disabled. Why: installed offline support must not serve stale editor previews.

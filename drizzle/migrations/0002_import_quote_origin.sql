@@ -1,0 +1,1 @@
+ALTER TABLE public.quotes ADD COLUMN created_via text;

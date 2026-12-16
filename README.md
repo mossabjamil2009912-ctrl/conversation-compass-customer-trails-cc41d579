@@ -1,29 +1,9 @@
-# Welcome to your Lovable project
+# ACTES — النسخة النظيفة
 
-This project was built with [Lovable](https://lovable.dev).
+كود التطبيق والإعدادات والصور والكتالوجات المرجعية، دون أرشيفات العملاء أو الأسرار.
 
-## Build with Lovable
+اقرأ [دليل الاستيراد](docs/IMPORT-START-HERE.md) و[متطلبات الأسرار](docs/SETUP-REQUIREMENTS.json).
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+الوسائط الكبيرة محفوظة كمراجع Lovable وليست ملفات مستقلة كلها داخل هذا المستودع. قاعدة البيانات الكاملة والاتصالات تُعدّ بصورة منفصلة. استضافة Hostinger تحتاج نقل الوسائط وإعداد الخادم والبيانات والخدمات.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+الأوامر: `bun install` ثم `bun run dev`، والاختبارات `bun run test -- --maxWorkers=2`. لا تطبق بنية قاعدة البيانات دون مراجعة الوجهة.

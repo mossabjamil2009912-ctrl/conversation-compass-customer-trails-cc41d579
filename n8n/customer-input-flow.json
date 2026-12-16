@@ -1,0 +1,1242 @@
+{
+  "version": "7.3",
+  "screens": [
+    {
+      "id": "NUMBER_1",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NUMBER_2",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NUMBER_3",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "number",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NUMBER_4",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label3": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption3": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required3": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial3": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "number",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption3}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v3",
+                "label": "${data.label3}",
+                "input-type": "number",
+                "required": "${data.required3}",
+                "init-value": "${data.initial3}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}",
+                    "v3": "${form.v3}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NUMBER_5",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label3": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption3": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required3": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial3": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label4": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption4": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required4": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial4": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "number",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption3}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v3",
+                "label": "${data.label3}",
+                "input-type": "number",
+                "required": "${data.required3}",
+                "init-value": "${data.initial3}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption4}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v4",
+                "label": "${data.label4}",
+                "input-type": "number",
+                "required": "${data.required4}",
+                "init-value": "${data.initial4}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}",
+                    "v3": "${form.v3}",
+                    "v4": "${form.v4}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "NUMBER_6",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label3": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption3": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required3": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial3": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label4": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption4": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required4": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial4": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label5": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption5": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required5": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial5": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "number",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption3}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v3",
+                "label": "${data.label3}",
+                "input-type": "number",
+                "required": "${data.required3}",
+                "init-value": "${data.initial3}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption4}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v4",
+                "label": "${data.label4}",
+                "input-type": "number",
+                "required": "${data.required4}",
+                "init-value": "${data.initial4}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption5}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v5",
+                "label": "${data.label5}",
+                "input-type": "number",
+                "required": "${data.required5}",
+                "init-value": "${data.initial5}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}",
+                    "v3": "${form.v3}",
+                    "v4": "${form.v4}",
+                    "v5": "${form.v5}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PERIOD_3",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "text",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PERIOD_4",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label1": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption1": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required1": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial1": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label2": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption2": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required2": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial2": {
+          "type": "string",
+          "__example__": ""
+        },
+        "label3": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption3": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required3": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial3": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "number",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption1}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v1",
+                "label": "${data.label1}",
+                "input-type": "number",
+                "required": "${data.required1}",
+                "init-value": "${data.initial1}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption2}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v2",
+                "label": "${data.label2}",
+                "input-type": "number",
+                "required": "${data.required2}",
+                "init-value": "${data.initial2}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption3}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v3",
+                "label": "${data.label3}",
+                "input-type": "text",
+                "required": "${data.required3}",
+                "init-value": "${data.initial3}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}",
+                    "v1": "${form.v1}",
+                    "v2": "${form.v2}",
+                    "v3": "${form.v3}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "TEXT_1",
+      "title": "إدخال البيانات",
+      "terminal": true,
+      "success": true,
+      "data": {
+        "heading": {
+          "type": "string",
+          "__example__": "الاستهلاك"
+        },
+        "description": {
+          "type": "string",
+          "__example__": "أدخل البيانات المطلوبة"
+        },
+        "label0": {
+          "type": "string",
+          "__example__": "القيمة"
+        },
+        "caption0": {
+          "type": "string",
+          "__example__": "القيمة المطلوبة"
+        },
+        "required0": {
+          "type": "boolean",
+          "__example__": true
+        },
+        "initial0": {
+          "type": "string",
+          "__example__": ""
+        }
+      },
+      "layout": {
+        "type": "SingleColumnLayout",
+        "children": [
+          {
+            "type": "Form",
+            "name": "entry",
+            "children": [
+              {
+                "type": "TextHeading",
+                "text": "${data.heading}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.description}"
+              },
+              {
+                "type": "TextBody",
+                "text": "${data.caption0}"
+              },
+              {
+                "type": "TextInput",
+                "name": "v0",
+                "label": "${data.label0}",
+                "input-type": "text",
+                "required": "${data.required0}",
+                "init-value": "${data.initial0}"
+              },
+              {
+                "type": "Footer",
+                "label": "تأكيد وإرسال",
+                "on-click-action": {
+                  "name": "complete",
+                  "payload": {
+                    "v0": "${form.v0}"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

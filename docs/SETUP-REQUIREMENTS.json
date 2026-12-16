@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "secret_values_included": false,
+  "automatic_cards_guaranteed": false,
+  "user_supplied_secrets": [
+    "DASHBOARD_PASSWORD",
+    "NOC_EDIT_PASSWORD",
+    "BOT_INGEST_SECRET",
+    "SOLIS_KEY_ID",
+    "SOLIS_KEY_SECRET",
+    "DEYE_APP_ID",
+    "DEYE_APP_SECRET",
+    "DEYE_EMAIL",
+    "DEYE_PASSWORD",
+    "DEYE_EMAIL_2",
+    "DEYE_PASSWORD_2",
+    "HUAWEI_USERNAME",
+    "HUAWEI_PASSWORD",
+    "QUICKCONNECT_API_KEY"
+  ],
+  "generate_internal_secrets": [
+    "QUOTE_SESSION_SECRET",
+    "NOC_EDIT_SESSION_SECRET"
+  ],
+  "optional_secrets": [
+    "ENGINEER_ADDER_CODE",
+    "FLOW_PIN",
+    "FIREBASE_MESSAGING_API_KEY"
+  ],
+  "connectors": [
+    "github",
+    "n8n",
+    "whatsapp"
+  ],
+  "managed_by_destination": [
+    "LOVABLE_API_KEY",
+    "LOVABLE_CRON_SECRET",
+    "Lovable Cloud client configuration"
+  ],
+  "n8n_settings": [
+    "ACTES_CUSTOMER_FLOW_ID (only after Meta publication)",
+    "Encrypted Header Auth x-bot-secret matching BOT_INGEST_SECRET",
+    "Destination application URL"
+  ],
+  "restore_notes": [
+    "Clean source repository excludes full customer database exports and historical data migrations",
+    "Review schema SQL in docs/schema with destination tools; never overwrite generated destination migrations",
+    "data/backup contains only catalog test fixtures, not a full runtime database",
+    "Media pointers require supported transfer in Lovable and materialization for Hostinger",
+    "External service authorization and secret values are not included"
+  ]
+}

@@ -1,0 +1,2 @@
+ALTER TABLE public.station_portal_links ALTER COLUMN id SET DEFAULT gen_random_uuid()::text,ALTER COLUMN system_id SET NOT NULL,ALTER COLUMN token_hash SET NOT NULL,ALTER COLUMN customer_phone SET NOT NULL,ALTER COLUMN expires_at SET NOT NULL;
+ALTER TABLE public.station_reports ALTER COLUMN id SET DEFAULT gen_random_uuid()::text,ALTER COLUMN system_id SET NOT NULL,ALTER COLUMN week_end SET NOT NULL,ALTER COLUMN code SET NOT NULL,ALTER COLUMN snapshot SET NOT NULL,ALTER COLUMN expires_at SET NOT NULL;

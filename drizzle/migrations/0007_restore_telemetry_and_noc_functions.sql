@@ -1,0 +1,10 @@
+CREATE TABLE public.telemetry_request_state (key text PRIMARY KEY,next_allowed_at timestamptz NOT NULL);
+GRANT ALL ON public.telemetry_request_state TO service_role;
+ALTER TABLE public.telemetry_request_state ENABLE ROW LEVEL SECURITY;
+CREATE OR REPLACE FUNCTION public.reserve_telemetry_poll() RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE accepted boolean; BEGIN INSERT INTO public.telemetry_request_state(key,next_allowed_at) VALUES ('poll',now()+interval '7 minutes') ON CONFLICT(key) DO UPDATE SET next_allowed_at=EXCLUDED.next_allowed_at WHERE telemetry_request_state.next_allowed_at<=now() RETURNING true INTO accepted; RETURN coalesce(accepted,false); END; $$;
+REVOKE ALL ON FUNCTION public.reserve_telemetry_poll() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.reserve_telemetry_poll() TO service_role;
+COMMENT ON TABLE public.telemetry_poll_state IS 'DEPRECATED: source uses telemetry_request_state for reservations.';
+CREATE FUNCTION public.patch_noc_presentation(patch jsonb) RETURNS void LANGUAGE sql SET search_path=public AS $$ UPDATE public.noc_presentations SET settings=settings || patch,updated_at=now() WHERE id='wallboard'; $$;
+REVOKE ALL ON FUNCTION public.patch_noc_presentation(jsonb) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.patch_noc_presentation(jsonb) TO service_role;
