@@ -1,0 +1,192 @@
+[
+  {
+    "file": "01.sql",
+    "bytes": 156278,
+    "rows": 1049,
+    "tables": [
+      "acts_engineers",
+      "app_settings",
+      "bot_button_locks",
+      "bot_texts",
+      "catalog_categories"
+    ]
+  },
+  {
+    "file": "02.sql",
+    "bytes": 226742,
+    "rows": 403,
+    "tables": [
+      "acts_service_requests",
+      "catalog_items",
+      "customers",
+      "monitored_systems",
+      "noc_presentations",
+      "notifications",
+      "orders_legacy",
+      "study_sms",
+      "telemetry_poll_state",
+      "telemetry_request_state",
+      "user_team"
+    ]
+  },
+  {
+    "file": "03.sql",
+    "bytes": 190743,
+    "rows": 486,
+    "tables": [
+      "catalogs",
+      "messages"
+    ]
+  },
+  {
+    "file": "04.sql",
+    "bytes": 143951,
+    "rows": 380,
+    "tables": [
+      "messages"
+    ]
+  },
+  {
+    "file": "05.sql",
+    "bytes": 143845,
+    "rows": 359,
+    "tables": [
+      "messages"
+    ]
+  },
+  {
+    "file": "06.sql",
+    "bytes": 143874,
+    "rows": 371,
+    "tables": [
+      "messages"
+    ]
+  },
+  {
+    "file": "07.sql",
+    "bytes": 143430,
+    "rows": 283,
+    "tables": [
+      "messages"
+    ]
+  },
+  {
+    "file": "08.sql",
+    "bytes": 143931,
+    "rows": 285,
+    "tables": [
+      "messages"
+    ]
+  },
+  {
+    "file": "09.sql",
+    "bytes": 119052,
+    "rows": 225,
+    "tables": [
+      "messages",
+      "orders"
+    ]
+  },
+  {
+    "file": "10.sql",
+    "bytes": 142017,
+    "rows": 30,
+    "tables": [
+      "quotes"
+    ]
+  },
+  {
+    "file": "11.sql",
+    "bytes": 170775,
+    "rows": 182,
+    "tables": [
+      "quotes",
+      "report_requests",
+      "station_noc_metadata",
+      "support_tickets",
+      "system_alerts",
+      "system_daily"
+    ]
+  },
+  {
+    "file": "12.sql",
+    "bytes": 165572,
+    "rows": 409,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "13.sql",
+    "bytes": 164975,
+    "rows": 383,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "14.sql",
+    "bytes": 168771,
+    "rows": 436,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "15.sql",
+    "bytes": 166283,
+    "rows": 412,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "16.sql",
+    "bytes": 167415,
+    "rows": 424,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "17.sql",
+    "bytes": 167866,
+    "rows": 428,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "18.sql",
+    "bytes": 167551,
+    "rows": 424,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "19.sql",
+    "bytes": 164574,
+    "rows": 396,
+    "tables": [
+      "system_readings"
+    ]
+  },
+  {
+    "file": "20.sql",
+    "bytes": 166550,
+    "rows": 289,
+    "tables": [
+      "catalog_chunks",
+      "system_readings"
+    ]
+  },
+  {
+    "file": "21.sql",
+    "bytes": 175159,
+    "rows": 64,
+    "tables": [
+      "catalog_profiles"
+    ]
+  }
+]
