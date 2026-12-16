@@ -34,3 +34,5 @@ use the editor.
 
 - Active catalog browsing, file selection, covers and assistant catalog metadata use `catalog-remote.server.ts` only; never merge the bundled library or run file-copy synchronization. Why: the owner requires direct use of the approved source.
 - Assistant product evidence uses bounded source profile/chunk queries per question, without cross-request caches; preserve source verification notes and reject noisy OCR. Why: avoid stale evidence and unbounded Worker memory.
+- Assistant quotes replay only the canonical customer engine with explicit extracted inputs; keep opaque session IDs server-backed and finalize quotes atomically. Why: conversational phrasing must not introduce pricing or eligibility rules.
+- Assistant study files are private, quote-derived estimates; WhatsApp codes bind once to an inbound sender and delivery stays disabled until the published n8n branch is verified. Why: do not promise human review or unverified delivery.

@@ -304,6 +304,93 @@ export type Database = {
         }
         Relationships: []
       }
+      assistant_quote_sessions: {
+        Row: {
+          created_at: string
+          facts: NonNullable<Json>
+          id: string
+          quote_id: string | null
+          state: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          facts?: NonNullable<Json>
+          id?: string
+          quote_id?: string | null
+          state?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          facts?: NonNullable<Json>
+          id?: string
+          quote_id?: string | null
+          state?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_quote_sessions_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      assistant_study_requests: {
+        Row: {
+          code: string
+          created_at: string
+          error: string | null
+          inbound_id: string | null
+          provider_id: string | null
+          ready: boolean
+          recipient: string | null
+          send_after: string | null
+          session_id: string
+          status: string
+          storage_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          error?: string | null
+          inbound_id?: string | null
+          provider_id?: string | null
+          ready?: boolean
+          recipient?: string | null
+          send_after?: string | null
+          session_id: string
+          status?: string
+          storage_path: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          error?: string | null
+          inbound_id?: string | null
+          provider_id?: string | null
+          ready?: boolean
+          recipient?: string | null
+          send_after?: string | null
+          session_id?: string
+          status?: string
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assistant_study_requests_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: true
+            referencedRelation: "assistant_quote_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bot_button_locks: {
         Row: {
           choice: string | null
@@ -1526,6 +1613,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      finish_assistant_quote: {
+        Args: { quote_lines: Json; quote_notes: string; session_key: string }
+        Returns: string
+      }
       patch_noc_presentation: { Args: { patch: Json }; Returns: undefined }
       reserve_telemetry_poll: {
         Args: Record<PropertyKey, never>

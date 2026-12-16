@@ -225,6 +225,20 @@
       "when": 1797443991686,
       "tag": "0031_merge_monitoring_verification_stations",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797450254785,
+      "tag": "0032_assistant_customer_flow",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797450331200,
+      "tag": "0033_assistant_quote_finalize",
+      "breakpoints": true
     }
   ]
 }

@@ -26,6 +26,7 @@ import { Route as ActsRateTokenRouteImport } from './routes/acts.rate.$token'
 import { Route as ApiPublicActsBridgeRouteImport } from './routes/api/public/acts-bridge'
 import { Route as ApiPublicAppVersionRouteImport } from './routes/api/public/app-version'
 import { Route as ApiPublicAssistantSpeechRouteImport } from './routes/api/public/assistant-speech'
+import { Route as ApiPublicAssistantStudyRouteImport } from './routes/api/public/assistant-study'
 import { Route as ApiPublicBotButtonLockRouteImport } from './routes/api/public/bot-button-lock'
 import { Route as ApiPublicBotCatalogRouteImport } from './routes/api/public/bot-catalog'
 import { Route as ApiPublicBotDiagnoseRouteImport } from './routes/api/public/bot-diagnose'
@@ -136,6 +137,11 @@ const ApiPublicAssistantSpeechRoute =
     path: '/api/public/assistant-speech',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicAssistantStudyRoute = ApiPublicAssistantStudyRouteImport.update({
+  id: '/api/public/assistant-study',
+  path: '/api/public/assistant-study',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBotButtonLockRoute = ApiPublicBotButtonLockRouteImport.update({
   id: '/api/public/bot-button-lock',
   path: '/api/public/bot-button-lock',
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
   '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
   '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
   '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
@@ -318,6 +325,7 @@ export interface FileRoutesByTo {
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
   '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
   '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
   '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
@@ -361,6 +369,7 @@ export interface FileRoutesById {
   '/api/public/acts-bridge': typeof ApiPublicActsBridgeRoute
   '/api/public/app-version': typeof ApiPublicAppVersionRoute
   '/api/public/assistant-speech': typeof ApiPublicAssistantSpeechRoute
+  '/api/public/assistant-study': typeof ApiPublicAssistantStudyRoute
   '/api/public/bot-button-lock': typeof ApiPublicBotButtonLockRoute
   '/api/public/bot-catalog': typeof ApiPublicBotCatalogRoute
   '/api/public/bot-diagnose': typeof ApiPublicBotDiagnoseRoute
@@ -405,6 +414,7 @@ export interface FileRouteTypes {
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
     | '/api/public/bot-button-lock'
     | '/api/public/bot-catalog'
     | '/api/public/bot-diagnose'
@@ -446,6 +456,7 @@ export interface FileRouteTypes {
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
     | '/api/public/bot-button-lock'
     | '/api/public/bot-catalog'
     | '/api/public/bot-diagnose'
@@ -488,6 +499,7 @@ export interface FileRouteTypes {
     | '/api/public/acts-bridge'
     | '/api/public/app-version'
     | '/api/public/assistant-speech'
+    | '/api/public/assistant-study'
     | '/api/public/bot-button-lock'
     | '/api/public/bot-catalog'
     | '/api/public/bot-diagnose'
@@ -529,6 +541,7 @@ export interface RootRouteChildren {
   ApiPublicActsBridgeRoute: typeof ApiPublicActsBridgeRoute
   ApiPublicAppVersionRoute: typeof ApiPublicAppVersionRoute
   ApiPublicAssistantSpeechRoute: typeof ApiPublicAssistantSpeechRoute
+  ApiPublicAssistantStudyRoute: typeof ApiPublicAssistantStudyRoute
   ApiPublicBotButtonLockRoute: typeof ApiPublicBotButtonLockRoute
   ApiPublicBotCatalogRoute: typeof ApiPublicBotCatalogRoute
   ApiPublicBotDiagnoseRoute: typeof ApiPublicBotDiagnoseRoute
@@ -673,6 +686,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/assistant-speech'
       fullPath: '/api/public/assistant-speech'
       preLoaderRoute: typeof ApiPublicAssistantSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/assistant-study': {
+      id: '/api/public/assistant-study'
+      path: '/api/public/assistant-study'
+      fullPath: '/api/public/assistant-study'
+      preLoaderRoute: typeof ApiPublicAssistantStudyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/bot-button-lock': {
@@ -867,6 +887,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicActsBridgeRoute: ApiPublicActsBridgeRoute,
   ApiPublicAppVersionRoute: ApiPublicAppVersionRoute,
   ApiPublicAssistantSpeechRoute: ApiPublicAssistantSpeechRoute,
+  ApiPublicAssistantStudyRoute: ApiPublicAssistantStudyRoute,
   ApiPublicBotButtonLockRoute: ApiPublicBotButtonLockRoute,
   ApiPublicBotCatalogRoute: ApiPublicBotCatalogRoute,
   ApiPublicBotDiagnoseRoute: ApiPublicBotDiagnoseRoute,

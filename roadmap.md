@@ -33,3 +33,10 @@
 
 - [x] Connected the read-only profile/page export to the assistant, without copying files or changing quote calculations; 19 focused tests passed and the live assistant returned Solis 50 MPPT 150–850 V and battery 150–800 V in a follow-up.
 - Source-only verification: 418 live cards (65 catalogs + 353 documents); a source PDF rendered successfully, direct download/view links verified, seven source-rule tests plus eight picker tests passed. Deleted three unmatched catalog rows and their five chunks; 61 matching historical rows retained but not used for browsing.
+
+## Assistant customer-flow request
+- [ ] Connect conversational answers to the shared customer engine without changing its steps or eligibility.
+- [ ] Generate the actual quote PDF when inputs are complete.
+- [ ] Persist study request codes and provide the official WhatsApp handoff to 785588400.
+- [ ] Receive codes and deliver study PDFs after five minutes through the existing WhatsApp service; verify provider configuration before enabling promises.
+- [ ] Test the shared flow, missing inputs, HV eligibility, PDF, and study handoff.
