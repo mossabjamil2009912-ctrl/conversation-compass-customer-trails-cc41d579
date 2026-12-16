@@ -36,10 +36,14 @@ export function CatalogAssistant({
   launcher,
   side = "left",
 }: { launcher?: (open: () => void) => ReactNode; side?: "left" | "right" } = {}) {
-  const quoteTurn = useServerFn(talkQuote), prepareStudy = useServerFn(prepareAssistantStudy), finishStudy = useServerFn(finishAssistantStudy);
+  const quoteTurn = useServerFn(talkQuote),
+    prepareStudy = useServerFn(prepareAssistantStudy),
+    finishStudy = useServerFn(finishAssistantStudy);
   const [quoteToken, setQuoteToken] = useState<string>();
   const quotePdfRef = useRef<Uint8Array | null>(null);
-  const [quoteResult, setQuoteResult] = useState<Awaited<ReturnType<typeof talkQuote>> | null>(null);
+  const [quoteResult, setQuoteResult] = useState<Awaited<ReturnType<typeof talkQuote>> | null>(
+    null,
+  );
   const [open, setOpen] = useState(false);
   const [viewing, setViewing] = useState<{ title: string; url: string; media_type: string } | null>(
     null,
@@ -216,29 +220,78 @@ export function CatalogAssistant({
         const bytes = await assistantStudyDocument(quoteResult.result, quotePdfRef.current);
         const { supabase } = await import("@/integrations/supabase/client");
         const { pdfBlob } = await import("@/lib/file-share");
-        const uploaded = await supabase.storage.from("study-files").uploadToSignedUrl(prep.path, prep.uploadToken, pdfBlob(bytes), { contentType: "application/pdf" });
+        const uploaded = await supabase.storage
+          .from("study-files")
+          .uploadToSignedUrl(prep.path, prep.uploadToken, pdfBlob(bytes), {
+            contentType: "application/pdf",
+          });
         if (uploaded.error) throw new Error("تعذر رفع الدراسة؛ حاول مجدداً");
         const ready = await finishStudy({ data: { token: quoteToken, code: prep.code } });
-        setMsgs((m) => [...m, { role: "assistant", content: `تم تجهيز ملف الدراسة والمخطط الخاص بمنظومتك.\nللتواصل مع فريق ACTES، راسلنا عبر واتساب على **785588400** وأرسل الرمز **${ready.code}**.\n${ready.automaticDelivery ? "سيُرسل الملف آلياً بعد خمس دقائق من استلام الرمز." : "الملف جاهز للتحميل هنا؛ الإرسال الآلي عبر واتساب بانتظار التفعيل، ولا يوجد موعد إرسال مؤكد حالياً."}\nالدراسة تقديرية ببيانات صنعاء المرجعية، وليست مراجعة هندسية ميدانية.`, whatsapp: ready.link, file: { title: "ملف الدراسة والمخطط — ACTES", url: URL.createObjectURL(pdfBlob(bytes)), media_type: "pdf" } }]);
+        setMsgs((m) => [
+          ...m,
+          {
+            role: "assistant",
+            content: `تم تجهيز ملف الدراسة والمخطط الخاص بمنظومتك.\nللتواصل مع فريق ACTES، راسلنا عبر واتساب على **785588400** وأرسل الرمز **${ready.code}**.\n${ready.automaticDelivery ? "سيُرسل الملف آلياً بعد خمس دقائق من استلام الرمز." : "الملف جاهز للتحميل هنا؛ الإرسال الآلي عبر واتساب بانتظار التفعيل، ولا يوجد موعد إرسال مؤكد حالياً."}\nالدراسة تقديرية ببيانات صنعاء المرجعية، وليست مراجعة هندسية ميدانية.`,
+            whatsapp: ready.link,
+            file: {
+              title: "ملف الدراسة والمخطط — ACTES",
+              url: URL.createObjectURL(pdfBlob(bytes)),
+              media_type: "pdf",
+            },
+          },
+        ]);
         return;
       }
-      if (option || wantsQuote(q) || wantsStudy(q) || (quoteToken && !quoteResult?.result.step.terminal && !/كتالوج|دليل|مواصفات|كم سعر/.test(q))) {
-        const r = await quoteTurn({ data: { ...(quoteToken ? { token: quoteToken } : {}), text: q, ...(option ? { option } : {}) } });
-        setQuoteToken(r.token); setQuoteResult(r);
+      if (
+        option ||
+        wantsQuote(q) ||
+        wantsStudy(q) ||
+        (quoteToken && !quoteResult?.result.step.terminal && !/كتالوج|دليل|مواصفات|كم سعر/.test(q))
+      ) {
+        const r = await quoteTurn({
+          data: {
+            ...(quoteToken ? { token: quoteToken } : {}),
+            text: q,
+            ...(option ? { option } : {}),
+          },
+        });
+        setQuoteToken(r.token);
+        setQuoteResult(r);
         let file: Msg["file"];
         if (r.result.step.terminal && r.quoteNo) {
           const { quotePdfBase64 } = await import("@/lib/quote-document");
-          const b64 = await quotePdfBase64(r.quoteNo, { name: "", phone: "", city: "" }, r.result.lines, r.result.notes);
+          const b64 = await quotePdfBase64(
+            r.quoteNo,
+            { name: "", phone: "", city: "" },
+            r.result.lines,
+            r.result.notes,
+          );
           const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
           quotePdfRef.current = bytes;
           const { pdfBlob } = await import("@/lib/file-share");
-          file = { title: `عرض سعر ${r.quoteNo} — ACTES`, url: URL.createObjectURL(pdfBlob(bytes)), media_type: "pdf" };
+          file = {
+            title: `عرض سعر ${r.quoteNo} — ACTES`,
+            url: URL.createObjectURL(pdfBlob(bytes)),
+            media_type: "pdf",
+          };
         }
-        setMsgs((m) => [...m, { role: "assistant", content: file ? "تفضل عرض السعر الرسمي. يمكنك طلب الدراسة والمخطط لهذه المنظومة." : [r.result.step.title,r.result.step.description].filter(Boolean).join("\n"), quote: r, ...(file ? { file } : {}) }]);
+        setMsgs((m) => [
+          ...m,
+          {
+            role: "assistant",
+            content: file
+              ? "تفضل عرض السعر الرسمي. يمكنك طلب الدراسة والمخطط لهذه المنظومة."
+              : [r.result.step.title, r.result.step.description].filter(Boolean).join("\n"),
+            quote: r,
+            ...(file ? { file } : {}),
+          },
+        ]);
         return;
       }
       const previous = msgs.filter((m) => m.role === "user").at(-1)?.content;
-      const specs = await findProductSpecifications({ data: { text: q, ...(previous ? { previous } : {}) } });
+      const specs = await findProductSpecifications({
+        data: { text: q, ...(previous ? { previous } : {}) },
+      });
       if (specs) {
         setMsgs((m) => [...m, { role: "assistant", content: specs.content }]);
         return;
@@ -323,7 +376,9 @@ export function CatalogAssistant({
         {
           role: "assistant",
           content: navigator.onLine
-            ? (error instanceof Error ? error.message : "عذراً، حدث خطأ. حاول مرة أخرى.")
+            ? error instanceof Error && /[\u0600-\u06ff]/.test(error.message)
+              ? error.message
+              : "عذراً، تعذر إكمال الطلب. حاول مرة أخرى دون فقد إجاباتك."
             : "المساعد يحتاج اتصالاً بالإنترنت.",
         },
       ]);
@@ -432,8 +487,27 @@ export function CatalogAssistant({
                   <div className="prose-sm [&_strong]:font-bold [&_table]:my-1 [&_table]:w-full [&_td]:border [&_td]:border-border [&_td]:px-1.5 [&_th]:border [&_th]:border-border [&_th]:px-1.5 [&_ul]:list-disc [&_ul]:pr-4">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content || "…"}</ReactMarkdown>
                   </div>
-                  {m.quote && i === msgs.length - 1 && <AssistantQuoteStep key={m.quote.result.step.id} result={m.quote.result} draft={m.quote.draft} disabled={busy} onAnswer={(text, option) => { void send(text, false, option); }} />}
-                  {m.whatsapp && <a className="mt-2 block rounded-lg bg-primary px-3 py-2 text-center text-primary-foreground" href={m.whatsapp} target="_blank" rel="noopener noreferrer">مراسلة فريق ACTES عبر واتساب</a>}
+                  {m.quote && i === msgs.length - 1 && (
+                    <AssistantQuoteStep
+                      key={m.quote.result.step.id}
+                      result={m.quote.result}
+                      draft={m.quote.draft}
+                      disabled={busy}
+                      onAnswer={(text, option) => {
+                        void send(text, false, option);
+                      }}
+                    />
+                  )}
+                  {m.whatsapp && (
+                    <a
+                      className="mt-2 block rounded-lg bg-primary px-3 py-2 text-center text-primary-foreground"
+                      href={m.whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      مراسلة فريق ACTES عبر واتساب
+                    </a>
+                  )}
                   {m.file && (
                     <div className="mt-2 rounded-xl border border-border bg-background p-2">
                       <div className="mb-2 flex items-center gap-2 text-xs font-semibold">

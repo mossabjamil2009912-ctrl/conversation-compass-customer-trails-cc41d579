@@ -35,8 +35,12 @@
 - Source-only verification: 418 live cards (65 catalogs + 353 documents); a source PDF rendered successfully, direct download/view links verified, seven source-rule tests plus eight picker tests passed. Deleted three unmatched catalog rows and their five chunks; 61 matching historical rows retained but not used for browsing.
 
 ## Assistant customer-flow request
-- [ ] Connect conversational answers to the shared customer engine without changing its steps or eligibility.
-- [ ] Generate the actual quote PDF when inputs are complete.
-- [ ] Persist study request codes and provide the official WhatsApp handoff to 785588400.
-- [ ] Receive codes and deliver study PDFs after five minutes through the existing WhatsApp service; verify provider configuration before enabling promises.
-- [ ] Test the shared flow, missing inputs, HV eligibility, PDF, and study handoff.
+- [x] Connect conversational answers to the shared customer engine without changing its steps or eligibility.
+- [x] Generate the actual quote PDF when inputs are complete.
+- [x] Persist study request codes and provide the official WhatsApp handoff to 785588400.
+- [ ] Publish `/api/public/assistant-study`, apply the prepared branch to the existing n8n bot, verify an actual five-minute send, then enable `assistant_study_whatsapp_enabled`. The active workflow is deliberately unchanged until publishing; no automatic-send promise is shown meanwhile.
+- [x] Test the shared flow, missing inputs, HV eligibility, PDF, and study handoff.
+
+- Verified: 40 focused tests passed. Browser flow used current hidden customer steps, requested peak load, offered extras, downloaded the real quote PDF, generated/uploaded/downloaded the merged study PDF, and provided a code-prefilled WhatsApp link to 785588400. Multi-input extraction also exercised against live settings. Studies explicitly identify Sanaa reference data and automated estimates, not human field review.
+- After the workspace move, GitHub and n8n were relinked and verified again; the bot remains active with its existing 69 nodes, unchanged.
+- Latest n8n execution confirms the receiving number is 967785588400. Final browser verification after the workspace move downloaded a 2-page quote and 13-page study with selectable text; newest build reports build OK. Actual WhatsApp sending remains untested and disabled until the endpoint is published and the prepared branch applied.
