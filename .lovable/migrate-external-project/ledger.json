@@ -1,139 +1,64 @@
 {
-  "source": "code-archive:actes-app-clean-20261216-main.zip",
-  "project": "ACTES",
-  "capabilities": [
-    {
-      "capability": "application_code",
-      "source": "src/, public/, data/backup/, n8n/, scripts/, configuration",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import the complete clean source while preserving destination-owned files and pinned TanStack versions."
-    },
-    {
-      "capability": "database_schema",
-      "source": "docs/schema/0000_import_actes_schema.sql through 0008_align_empty_station_link_constraints.sql",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Review and apply the schema through the destination database migration workflow after enabling Lovable Cloud."
-    },
-    {
-      "capability": "application_records",
-      "source": "No runtime record export; data/backup contains catalog test fixtures only",
-      "outcome": "migrate",
-      "status": "blocked",
-      "next_action": "Request sanitized CSV or JSON exports of application tables from the existing Lovable Cloud database after preview."
-    },
-    {
-      "capability": "auth_identities",
-      "source": "No account or user export; application includes user/team access and remembered-user flows",
-      "outcome": "migrate",
-      "status": "blocked",
-      "next_action": "Request original user IDs, email addresses, profiles, roles and memberships; link imported identities only after verified email ownership."
-    },
-    {
-      "capability": "authorization_and_access",
-      "source": "Dashboard and NOC passwords, quote sessions, user teams, portal tokens and database policies",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Preserve server-side access checks and apply the source RLS and role rules without trusting client-supplied identity."
-    },
-    {
-      "capability": "media_metadata",
-      "source": "942 src/assets pointers and public asset/catalog/datasheet references",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import supported Lovable asset pointers and verify representative images, fonts and PDFs."
-    },
-    {
-      "capability": "uploaded_file_bytes",
-      "source": "Clean archive contains an Android APK and asset pointers; original storage exports and approximately 1.1 GB of media bytes are not included",
-      "outcome": "migrate",
-      "status": "blocked",
-      "next_action": "Verify hosted pointer availability and request the original storage export for any unavailable file bytes."
-    },
-    {
-      "capability": "lovable_ai_gateway",
-      "source": "Catalog assistant, assistant knowledge and speech-related server integrations",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Retain Lovable AI Gateway usage and verify safe provider paths with destination-managed configuration."
-    },
-    {
-      "capability": "n8n_and_whatsapp",
-      "source": "Sanitized n8n workflows, customer-flow adapters and public bot endpoints",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Keep workflows and endpoints unchanged until the destination is verified; reconnect n8n and WhatsApp and update destination URLs during cutover."
-    },
-    {
-      "capability": "solar_monitoring_providers",
-      "source": "Solis, Deye and Huawei telemetry adapters",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Retain provider integrations and request their existing credentials securely immediately before live verification."
-    },
-    {
-      "capability": "firebase_push",
-      "source": "Firebase messaging service worker and customer push token flow",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Retain Firebase support and verify after its destination configuration and optional API key are supplied securely."
-    },
-    {
-      "capability": "github_backup",
-      "source": "scripts/actes-backup.ts and /api/public/jobs/github-backup",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Preserve the backup path and reconnect GitHub only when verification is ready."
-    },
-    {
-      "capability": "public_endpoints",
-      "source": "42 route files including public bot, catalog, customer, CRM, application and job endpoints",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import every endpoint and verify caller authentication and representative responses."
-    },
-    {
-      "capability": "callbacks_and_webhooks",
-      "source": "Bot ingest/message/media/order/ticket/step endpoints and external n8n callers",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Keep external callers compatible and defer webhook URL cutover until the new deployment is verified."
-    },
-    {
-      "capability": "scheduled_jobs",
-      "source": "Telemetry polling, study SMS, station weekly reports, GitHub backup and catalog sync routes",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Preserve cron targets and authorization; configure destination schedules after verification."
-    },
-    {
-      "capability": "secrets",
-      "source": "docs/SETUP-REQUIREMENTS.json; no secret values included",
-      "outcome": "preserve",
-      "status": "blocked",
-      "next_action": "Generate internal session secrets and request only required existing provider values through secure secret cards before verification."
-    },
-    {
-      "capability": "pwa_and_android",
-      "source": "vite-plugin-pwa, offline cache/update gate, Capacitor configuration and public/downloads/actes-crm.apk",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Import offline/mobile configuration and verify the web install/update path without rebuilding the Android binary."
-    },
-    {
-      "capability": "cutover",
-      "source": "Existing external n8n, WhatsApp, GitHub and monitoring callers",
-      "outcome": "preserve",
-      "status": "pending",
-      "next_action": "Do not change the active bot or external callers before destination publication and verification."
-    },
-    {
-      "capability": "verification",
-      "source": "140 source tests plus routes and provider flows",
-      "outcome": "verify",
-      "status": "pending",
-      "next_action": "Run build checks, focused tests, representative CRUD and browser flows; leave live provider and imported-user checks pending when exports or credentials are absent."
-    }
-  ]
+  "source": {
+    "archive": "/mnt/user-uploads/projects/4f6e68ad-274e-4c67-a1ad-c1a08eeae4da/actes-app-clean-20261216-main.zip",
+    "sha256": "cb9742852e10d214b810313f731815a934557153e2585f708dba3621d95d2f6c",
+    "mode": "source_archive"
+  },
+  "destination": {
+    "backend": "enabled",
+    "auth": "disabled: ACTES uses its existing server-owned application access and session boundaries"
+  },
+  "files": {
+    "code": "copied: 1,596 source files; 16 destination-owned manifest, lockfile, route-tree and generated integration files preserved",
+    "assets": "transferred: 1,082 media pointer files uploaded and rebound to current-project CDN URLs; real favicon restored",
+    "workflows": "copied: sanitized n8n exports and helper scripts retained without changing the active workflow"
+  },
+  "data": {
+    "source_files": [],
+    "insert_only": true,
+    "verification": "The ZIP contains no source data directory, CSV exports or backup rows. Application records were therefore not transferred; only schema migrations and temporary verification records existed. The temporary engineer record was deleted and a read query confirmed zero remaining test records."
+  },
+  "storage": {
+    "objects_transferred": 0,
+    "destination_buckets": ["crm-attachments", "catalogs", "study-files"],
+    "verification": "All three destination buckets are private and confirmed present. Source storage objects were not included in the ZIP and were not fabricated."
+  },
+  "migrations": {
+    "applied": [
+      "0000_import_actes_foundation.sql",
+      "0001_import_user_team.sql",
+      "0002_import_quote_origin.sql",
+      "0003_import_study_message_schedule.sql",
+      "0004_import_schema_label.sql",
+      "0005_import_station_monitoring.sql",
+      "0006_import_telemetry_and_delivery.sql",
+      "0007_restore_telemetry_and_noc_functions.sql",
+      "0008_align_station_record_requirements.sql"
+    ],
+    "order": "reviewed dependency order",
+    "verification": "All nine managed migrations succeeded; destination types regenerated; the latest preview builds report build OK."
+  },
+  "connections": [
+    {"provider": "github", "method": "standard_connector", "status": "linked; GET rate_limit returned HTTP 200", "secret_env_names": ["GITHUB_API_KEY"]},
+    {"provider": "n8n", "method": "standard_connector", "status": "linked; read-only workflow list returned HTTP 200; active workflow unchanged", "secret_env_names": ["N8N_API_KEY"]},
+    {"provider": "firebase_messaging", "method": "standard_connector", "status": "linked with web push public configuration; no notification sent", "secret_env_names": ["FIREBASE_MESSAGING_API_KEY"]},
+    {"provider": "whatsapp", "method": "standard_connector", "status": "user_declined; not linked and callback destination unchanged", "secret_env_names": []},
+    {"provider": "solis_deye_huawei_quickconnect", "method": "encrypted_project_secrets", "status": "values stored; provider reads not exercised because no source stations were supplied", "secret_env_names": ["SOLIS_KEY_ID", "SOLIS_KEY_SECRET", "DEYE_APP_ID", "DEYE_APP_SECRET", "DEYE_EMAIL", "DEYE_PASSWORD", "DEYE_EMAIL_2", "DEYE_PASSWORD_2", "HUAWEI_USERNAME", "HUAWEI_PASSWORD", "QUICKCONNECT_API_KEY"]}
+  ],
+  "secrets": {
+    "requested_names": ["DASHBOARD_PASSWORD", "NOC_EDIT_PASSWORD", "BOT_INGEST_SECRET", "ENGINEER_ADDER_CODE", "FLOW_PIN", "QUOTE_SESSION_SECRET", "NOC_EDIT_SESSION_SECRET"],
+    "stored_names": ["DASHBOARD_PASSWORD", "NOC_EDIT_PASSWORD", "BOT_INGEST_SECRET", "ENGINEER_ADDER_CODE", "FLOW_PIN", "QUOTE_SESSION_SECRET", "NOC_EDIT_SESSION_SECRET"],
+    "verification": "Names and presence checked only; no secret values were printed, copied into source or returned by the app."
+  },
+  "scheduled_jobs": {
+    "imported_handlers": ["github-backup", "telemetry-poll", "catalog-sync", "station-weekly", "study-sms"],
+    "destination_schedules": [],
+    "verification": "No timing definitions were present in the archive, so no schedule was invented or activated."
+  },
+  "tests": {
+    "full_suite": "142 files, 878 tests passed",
+    "final_targeted_suite": "2 files, 6 tests passed",
+    "browser": "Admin authentication and engineer CRUD passed with read-back. Customer, catalogs, NOC and /acts/join rendered real content with zero console/page errors. Push delivery, provider station reads, bot cutover and real engineer registration were not exercised.",
+    "build": "Latest observability entries report build OK; runtime-errors.log is empty."
+  }
 }
