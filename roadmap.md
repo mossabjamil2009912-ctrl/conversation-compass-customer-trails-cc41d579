@@ -31,5 +31,5 @@
 - [x] Remove other-source catalog records and exclude the bundled library from active catalog paths.
 - [x] Verify source-only results and document any missing access to page text.
 
-- [ ] Full assistant page-text search awaits a read-only search/profile export from the source project; its current export exposes metadata and file links only.
+- [x] Connected the read-only profile/page export to the assistant, without copying files or changing quote calculations; 19 focused tests passed and the live assistant returned Solis 50 MPPT 150–850 V and battery 150–800 V in a follow-up.
 - Source-only verification: 418 live cards (65 catalogs + 353 documents); a source PDF rendered successfully, direct download/view links verified, seven source-rule tests plus eight picker tests passed. Deleted three unmatched catalog rows and their five chunks; 61 matching historical rows retained but not used for browsing.

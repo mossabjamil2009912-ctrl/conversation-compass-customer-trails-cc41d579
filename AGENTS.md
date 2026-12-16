@@ -33,3 +33,4 @@ use the editor.
 - Preserve the imported offline/PWA wrapper as the only app-worker registrar and keep preview/iframe registration disabled. Why: installed offline support must not serve stale editor previews.
 
 - Active catalog browsing, file selection, covers and assistant catalog metadata use `catalog-remote.server.ts` only; never merge the bundled library or run file-copy synchronization. Why: the owner requires direct use of the approved source.
+- Assistant product evidence uses bounded source profile/chunk queries per question, without cross-request caches; preserve source verification notes and reject noisy OCR. Why: avoid stale evidence and unbounded Worker memory.
