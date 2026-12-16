@@ -1,0 +1,1 @@
+ALTER TABLE public.assistant_quote_sessions ADD CONSTRAINT assistant_quote_revision_key_unique UNIQUE (revision_key);

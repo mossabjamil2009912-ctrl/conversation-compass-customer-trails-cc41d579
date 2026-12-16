@@ -3,8 +3,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-
-
 function check(pw: string) {
   const real = process.env["DASHBOARD_PASSWORD"];
   if (!real || pw !== real) throw new Error("كلمة المرور غير صحيحة");
@@ -35,16 +33,22 @@ export const getCatalog = createServerFn({ method: "POST" })
     const { remoteList } = await import("./catalog-remote.server");
     const { catalogs } = await remoteList();
     const entry = catalogs.find((c) => c.id === data.id);
-    return entry ? {
-      id: entry.id, title: entry.title, file_url: entry.file_url,
-      download_url: entry.media_type === "youtube" ? null : entry.file_url,
-      media_type: entry.media_type,
-    } : null;
+    return entry
+      ? {
+          id: entry.id,
+          title: entry.title,
+          file_url: entry.file_url,
+          download_url: entry.media_type === "youtube" ? null : entry.file_url,
+          media_type: entry.media_type,
+        }
+      : null;
   });
 
 /** Only public product names and specifications, never prices or private records. */
 export const findProductSpecifications = createServerFn({ method: "POST" })
-  .inputValidator((d) => z.object({ text: z.string().max(500), previous: z.string().max(500).optional() }).parse(d))
+  .inputValidator((d) =>
+    z.object({ text: z.string().max(500), previous: z.string().max(500).optional() }).parse(d),
+  )
   .handler(async ({ data }): Promise<{ content: string } | null> => {
     // Product questions continue to the assistant, which reads only the approved source.
     return null;
@@ -56,12 +60,9 @@ export const findCatalogFile = createServerFn({ method: "POST" })
     z.object({ text: z.string().max(500), previous: z.string().max(500).optional() }).parse(d),
   )
   .handler(async ({ data }) => {
-    const { parseCatalogRequest, pickCatalog, documentType } = await import("@/lib/catalog-pick");
-    const text = parseCatalogRequest(data.text)
-      ? data.text
-      : /^\s*[\d٠-٩۰-۹.]+\s*(?:كيلو|kw|kwh|وات|w)?\s*$/i.test(data.text) && data.previous
-        ? `${data.previous.replace(/[\d٠-٩۰-۹]+(?:\.[\d٠-٩۰-۹]+)?/g, "")} ${data.text}`
-        : data.text;
+    const { parseCatalogRequest, pickCatalog, documentType, contextualCatalogText } =
+      await import("@/lib/catalog-pick");
+    const text = contextualCatalogText(data.text, data.previous);
     const req = parseCatalogRequest(text);
     if (!req) return null;
     const { remoteList } = await import("./catalog-remote.server");
@@ -69,7 +70,11 @@ export const findCatalogFile = createServerFn({ method: "POST" })
     const r = pickCatalog(catalogs, req.brand, req.kw, documentType(text));
     if (r.kind !== "one") return { kind: r.kind, kw: req.kw, options: r.options } as const;
     return {
-      kind: "one", kw: req.kw, options: [], id: r.cat.id, title: r.cat.title,
+      kind: "one",
+      kw: req.kw,
+      options: [],
+      id: r.cat.id,
+      title: r.cat.title,
       url: catalogs.find((c) => c.id === r.cat.id)?.file_url ?? null,
       media_type: catalogs.find((c) => c.id === r.cat.id)?.media_type ?? "pdf",
     } as const;
@@ -79,10 +84,20 @@ export const findCatalogFile = createServerFn({ method: "POST" })
 
 export const catalogUploadUrls = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ pw: z.string() }).parse(d))
-  .handler(async ({ data }): Promise<{ id: string; filePath: string; coverPath: string; fileToken: string; coverToken: string }> => {
-    check(data.pw);
-    throw new Error("إدارة الملفات تتم في مشروع الكتالوجات الأصلي فقط.");
-  });
+  .handler(
+    async ({
+      data,
+    }): Promise<{
+      id: string;
+      filePath: string;
+      coverPath: string;
+      fileToken: string;
+      coverToken: string;
+    }> => {
+      check(data.pw);
+      throw new Error("إدارة الملفات تتم في مشروع الكتالوجات الأصلي فقط.");
+    },
+  );
 
 export const saveCatalog = createServerFn({ method: "POST" })
   .inputValidator((d) =>

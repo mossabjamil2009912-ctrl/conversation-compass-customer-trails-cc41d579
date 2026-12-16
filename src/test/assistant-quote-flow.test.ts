@@ -1,6 +1,11 @@
 import { describe, it, expect } from "vitest";
 import {
   advanceQuote,
+  advanceSmartQuote,
+  reconcileQuoteFacts,
+  inferQuoteSystem,
+  statedNumber,
+  wantsQuoteFile,
   simpleFacts,
   studyDue,
   studyWhatsAppLink,
@@ -88,5 +93,184 @@ describe("assistant uses the exact customer path", () => {
     const url = new URL(studyWhatsAppLink("ACT-ABCDEFGH23"));
     expect(url.pathname).toBe("/967785588400");
     expect(url.searchParams.get("text")).toContain("ACT-ABCDEFGH23");
+  });
+});
+
+describe("owner's contextual classification and automatic choice rules", () => {
+  const live = { ...context, formulas: mergeFormulas({ days: 30, lvMaxNightKwh: 45 }) };
+  it("reads Arabic digits and thousands and infers residential within the live bill maximum", () => {
+    const facts = simpleFacts("فاتورتي ٥٠ ألف هات عرض مناسب", "system");
+    expect(facts).toContainEqual({ step: "value", value: 50000 });
+    const r = reconcileQuoteFacts({ answers: [] }, [], facts, [], false, live);
+    expect(r.facts).toContainEqual({ step: "system", value: "res" });
+    expect(advanceSmartQuote({ answers: [] }, r.facts, live).result.step.id).not.toBe("system");
+    expect(statedNumber("خمسين ألف")).toBe(50000);
+    expect(statedNumber("٥٠٬٠٠٠ ريال")).toBe(50000);
+  });
+  it("classifies the boundary and follows changed prices and days", () => {
+    const max = Math.max(...live.formulas.resRanges.flat()) * live.formulas.days * live.price;
+    const classify = (value: number, ctx = live) =>
+      inferQuoteSystem(
+        [
+          { step: "method", value: "bill" },
+          { step: "value", value },
+        ],
+        ctx,
+      );
+    expect(classify(max - 1)).toBe("res");
+    expect(classify(max)).toBe("res");
+    expect(classify(max + 1)).toBe("com");
+    expect(classify(max, { ...live, price: live.price / 2 })).toBe("com");
+    expect(classify(max, { ...live, formulas: mergeFormulas({ days: 15 }) })).toBe("com");
+  });
+  it("treats small monthly kWh and diesel as commercial, without guessing a missing period", () => {
+    for (const text of ["أستهلك شهرياً 300 كيلو هات عرض", "ديزل 200 لتر هات عرض"]) {
+      const r = reconcileQuoteFacts(
+        { answers: [] },
+        [],
+        simpleFacts(text, "system"),
+        [],
+        false,
+        live,
+      );
+      expect(r.facts).toContainEqual({ step: "system", value: "com" });
+      expect(advanceSmartQuote({ answers: [] }, r.facts, live).result.step.id).not.toBe("system");
+    }
+    const noPeriod = reconcileQuoteFacts(
+      { answers: [] },
+      [],
+      simpleFacts("استهلك 300 كيلو", "system"),
+      [],
+      false,
+      live,
+    );
+    expect(advanceSmartQuote({ answers: [] }, noPeriod.facts, live).result.step.id).toBe("unit");
+    expect(simpleFacts("ديزل 20 لتر يومياً", "system")).not.toContainEqual({
+      step: "value",
+      value: 20,
+    });
+  });
+  it("never treats an inverter capacity as consumption", () => {
+    expect(simpleFacts("أريد إنفرتر 12 كيلو", "system")).toEqual([]);
+    expect(inferQuoteSystem([], live)).toBeNull();
+  });
+  it("chooses equipment but never assumes night ratio or paid extras", () => {
+    const basic = [
+      { step: "system", value: "com" },
+      { step: "method", value: "kwh" },
+      { step: "unit", value: "day" },
+      { step: "value", value: 100 },
+      { step: "source", value: "none" },
+    ];
+    expect(advanceSmartQuote({ answers: [] }, basic, live).result.step.id).toBe("night");
+    const next = advanceSmartQuote(
+      { answers: [] },
+      [...basic, { step: "night", value: "50" }],
+      live,
+    );
+    expect(next.result.step.id).toBe("load");
+    const sized = advanceSmartQuote(
+      { answers: [] },
+      [...basic, { step: "night", value: "50" }, { step: "load", value: 25 }],
+      live,
+    );
+    expect(sized.result.step.id).toBe("extras");
+    expect(sized.automatic).toContain("inverter");
+    expect(sized.result.state.answers.some((f) => f.step === "extras")).toBe(false);
+    const completed = advanceSmartQuote(
+      { answers: [] },
+      [
+        ...basic,
+        { step: "night", value: "50" },
+        { step: "load", value: 25 },
+        { step: "extras", value: {} },
+      ],
+      live,
+    );
+    expect(completed.result.step.terminal).toBe(true);
+    expect(completed.result.lines.length).toBeGreaterThan(0);
+    const direct = advanceQuote({ answers: [] }, completed.result.state.answers, live).result;
+    expect(completed.result.lines).toEqual(direct.lines);
+  });
+  it("replays corrections while preserving explicit ratio and peak load", () => {
+    const original = reconcileQuoteFacts(
+      { answers: [] },
+      [],
+      [
+        ...simpleFacts("فاتورتي 50 ألف", "system"),
+        { step: "night", value: "50" },
+        { step: "load", value: 6 },
+      ],
+      [],
+      false,
+      live,
+    );
+    const first = advanceSmartQuote({ answers: [] }, original.facts, live);
+    const corrected = reconcileQuoteFacts(
+      first.result.state,
+      first.remaining,
+      simpleFacts("لا، فاتورتي 70 ألف", first.result.step.id),
+      first.automatic,
+      true,
+      live,
+    );
+    expect(corrected.facts.find((f) => f.step === "value")?.value).toBe(70000);
+    expect(corrected.facts).toContainEqual({ step: "night", value: "50" });
+    expect(corrected.facts).toContainEqual({ step: "load", value: 6 });
+    expect(corrected.facts.filter((f) => f.step === "system")).toEqual([
+      { step: "system", value: "res" },
+    ]);
+    const switchType = reconcileQuoteFacts(
+      first.result.state,
+      first.remaining,
+      simpleFacts("لا، استهلك شهرياً 300 كيلو", first.result.step.id),
+      first.automatic,
+      true,
+      live,
+    );
+    expect(switchType.facts).toContainEqual({ step: "system", value: "com" });
+    expect(switchType.facts).toContainEqual({ step: "unit", value: "month" });
+  });
+  it("honours explicit system and equipment choices and rejects an invalid preference", () => {
+    const facts = reconcileQuoteFacts(
+      { answers: [] },
+      [],
+      simpleFacts("سكني استهلك شهرياً 300 كيلو", "system"),
+      [],
+      false,
+      live,
+    );
+    expect(facts.inferredSystem).toBe(false);
+    expect(facts.facts).toContainEqual({ step: "system", value: "res" });
+    const ready = [
+      { step: "system", value: "com" },
+      { step: "method", value: "kwh" },
+      { step: "unit", value: "day" },
+      { step: "value", value: 100 },
+      { step: "source", value: "none" },
+      { step: "night", value: "50" },
+      { step: "load", value: 25 },
+      { step: "inverter-brand", value: "SOLIS" },
+    ];
+    const picked = advanceSmartQuote({ answers: [] }, ready, live);
+    expect(picked.result.state.answers).toContainEqual({ step: "inverter-brand", value: "SOLIS" });
+    expect(picked.result.lines.some((l) => /^INV_SOLIS/.test(l.key))).toBe(true);
+    const invalid = advanceSmartQuote(
+      { answers: [] },
+      [
+        ...ready.filter((f) => f.step !== "inverter-brand"),
+        { step: "inverter", value: "INVENTED_PRODUCT" },
+      ],
+      live,
+    );
+    expect(invalid.result.step.id).toBe("inverter");
+    expect(invalid.result.error).toBeTruthy();
+  });
+  it("routes bill and PDF requests without relying on one fixed phrase", () => {
+    expect(wantsQuote("فاتورة 50 ألف")).toBe(true);
+    expect(wantsQuote("ديزل 200 لتر")).toBe(true);
+    expect(wantsQuoteFile("Pdf")).toBe(true);
+    expect(wantsQuoteFile("ارسل الملف")).toBe(true);
+    expect(wantsQuoteFile("ارسل دليله")).toBe(false);
   });
 });

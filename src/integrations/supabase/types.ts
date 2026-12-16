@@ -306,27 +306,33 @@ export type Database = {
       }
       assistant_quote_sessions: {
         Row: {
+          conversation_context: NonNullable<Json>
           created_at: string
           facts: NonNullable<Json>
           id: string
           quote_id: string | null
+          revision_key: string | null
           state: NonNullable<Json>
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          conversation_context?: NonNullable<Json>
           created_at?: string
           facts?: NonNullable<Json>
           id?: string
           quote_id?: string | null
+          revision_key?: string | null
           state?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
+          conversation_context?: NonNullable<Json>
           created_at?: string
           facts?: NonNullable<Json>
           id?: string
           quote_id?: string | null
+          revision_key?: string | null
           state?: NonNullable<Json>
           updated_at?: string
         }
@@ -1615,6 +1621,15 @@ export type Database = {
     Functions: {
       finish_assistant_quote: {
         Args: { quote_lines: Json; quote_notes: string; session_key: string }
+        Returns: string
+      }
+      finish_assistant_quote_revision: {
+        Args: {
+          expected_updated: string
+          quote_lines: Json
+          quote_notes: string
+          session_key: string
+        }
         Returns: string
       }
       patch_noc_presentation: { Args: { patch: Json }; Returns: undefined }

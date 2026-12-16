@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCatalogRequest, pickCatalog } from "@/lib/catalog-pick";
+import { parseCatalogRequest, pickCatalog, contextualCatalogText } from "@/lib/catalog-pick";
 
 const cats = [
   { id: "a", title: "محول سوليس الهجين S6-EH3P(29.9-50)K-H", keywords: "Solis" },
@@ -53,5 +53,18 @@ describe("catalog pick", () => {
       "certificate",
     );
     expect(r.kind === "one" && r.cat.id).toBe("cert");
+  });
+});
+
+describe("document conversation references", () => {
+  it("resolves a manual follow-up to the previous product", () => {
+    expect(parseCatalogRequest(contextualCatalogText("ارسل دليله", "سوليس 50"))).toEqual({
+      brand: "solis",
+      kw: 50,
+    });
+    expect(contextualCatalogText("ارسل دليله", "سوليس 50")).toBe("دليل سوليس 50");
+  });
+  it("never overwrites an explicit new product", () => {
+    expect(contextualCatalogText("دليل دايا 12", "سوليس 50")).toBe("دليل دايا 12");
   });
 });

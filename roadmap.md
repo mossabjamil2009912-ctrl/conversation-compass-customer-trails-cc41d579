@@ -44,3 +44,10 @@
 - Verified: 40 focused tests passed. Browser flow used current hidden customer steps, requested peak load, offered extras, downloaded the real quote PDF, generated/uploaded/downloaded the merged study PDF, and provided a code-prefilled WhatsApp link to 785588400. Multi-input extraction also exercised against live settings. Studies explicitly identify Sanaa reference data and automated estimates, not human field review.
 - After the workspace move, GitHub and n8n were relinked and verified again; the bot remains active with its existing 69 nodes, unchanged.
 - Latest n8n execution confirms the receiving number is 967785588400. Final browser verification after the workspace move downloaded a 2-page quote and 13-page study with selectable text; newest build reports build OK. Actual WhatsApp sending remains untested and disabled until the endpoint is published and the prepared branch applied.
+
+## Contextual assistant plan
+- [ ] Infer bill/residential and energy-or-diesel/commercial using live settings, understand numbers and retain missing inputs.
+- [ ] Persist bounded conversation context, route follow-ups, preserve product questions, and select suitable equipment automatically.
+- [ ] Reissue corrected quote PDFs without changing previous quotes/studies; retain early study requests.
+- [ ] Exercise rule tests and actual browser conversations, PDF downloads and corrections.
+- [ ] Verify published WhatsApp endpoint and n8n prerequisites; keep delivery disabled until actual receipt is tested.

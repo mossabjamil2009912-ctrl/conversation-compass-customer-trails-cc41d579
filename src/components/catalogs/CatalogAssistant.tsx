@@ -1,10 +1,24 @@
 import { useServerFn } from "@tanstack/react-start";
+import { useMutation } from "@tanstack/react-query";
+import { brandOf } from "@/lib/catalog-pick";
+import { shareBlob } from "@/lib/file-share";
 import { talkQuote } from "@/lib/assistant-quote.functions";
 import { prepareAssistantStudy, finishAssistantStudy } from "@/lib/assistant-study.functions";
 import { wantsQuote, wantsStudy } from "@/lib/assistant-quote-flow";
 import { AssistantQuoteStep } from "./AssistantQuoteStep";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Download, Eye, FileText, Loader2, Mic, Square, Volume2, X } from "lucide-react";
+import {
+  ArrowUp,
+  Download,
+  Eye,
+  FileText,
+  Loader2,
+  Mic,
+  Share2,
+  Square,
+  Volume2,
+  X,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { PdfView } from "@/components/PdfView";
 import { findCatalogFile, findProductSpecifications } from "@/lib/catalogs.functions";
@@ -22,7 +36,7 @@ import { Button } from "@/components/ui/button";
 type Msg = {
   role: "user" | "assistant";
   content: string;
-  file?: { title: string; url: string | null; media_type: string };
+  file?: { title: string; url: string | null; media_type: string; blob?: Blob };
   quote?: Awaited<ReturnType<typeof talkQuote>>;
   whatsapp?: string;
 };
@@ -39,11 +53,13 @@ export function CatalogAssistant({
   const quoteTurn = useServerFn(talkQuote),
     prepareStudy = useServerFn(prepareAssistantStudy),
     finishStudy = useServerFn(finishAssistantStudy);
+  const quoteMutation = useMutation({ mutationFn: quoteTurn });
+  const prepareMutation = useMutation({ mutationFn: prepareStudy });
+  const finishMutation = useMutation({ mutationFn: finishStudy });
+  const studyDeliveredRef = useRef<string | undefined>(undefined);
+  const productReferenceRef = useRef("");
   const [quoteToken, setQuoteToken] = useState<string>();
   const quotePdfRef = useRef<Uint8Array | null>(null);
-  const [quoteResult, setQuoteResult] = useState<Awaited<ReturnType<typeof talkQuote>> | null>(
-    null,
-  );
   const [open, setOpen] = useState(false);
   const [viewing, setViewing] = useState<{ title: string; url: string; media_type: string } | null>(
     null,
@@ -205,6 +221,40 @@ export function CatalogAssistant({
     }
   }
 
+  async function deliverStudy(
+    token: string,
+    result: Awaited<ReturnType<typeof talkQuote>>["result"],
+  ) {
+    if (!quotePdfRef.current) throw new Error("أعد تجهيز عرض السعر أولاً");
+    const prep = await prepareMutation.mutateAsync({ data: { token } });
+    const { assistantStudyDocument } = await import("@/lib/assistant-study-document");
+    const bytes = await assistantStudyDocument(result, quotePdfRef.current);
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { pdfBlob } = await import("@/lib/file-share");
+    const uploaded = await supabase.storage
+      .from("study-files")
+      .uploadToSignedUrl(prep.path, prep.uploadToken, pdfBlob(bytes), {
+        contentType: "application/pdf",
+      });
+    if (uploaded.error) throw new Error("تعذر رفع الدراسة؛ حاول مجدداً");
+    const ready = await finishMutation.mutateAsync({ data: { token, code: prep.code } });
+    setMsgs((m) => [
+      ...m,
+      {
+        role: "assistant",
+        content: `تم تجهيز ملف الدراسة والمخطط الخاص بمنظومتك.\nللتواصل مع فريق ACTES، راسلنا عبر واتساب على **785588400** وأرسل الرمز **${ready.code}**.\n${ready.automaticDelivery ? "سيُرسل الملف آلياً بعد خمس دقائق من استلام الرمز." : "الملف جاهز للتحميل هنا؛ الإرسال الآلي عبر واتساب بانتظار التفعيل، ولا يوجد موعد إرسال مؤكد حالياً."}\nالدراسة تقديرية ببيانات صنعاء المرجعية، وليست مراجعة هندسية ميدانية.`,
+        whatsapp: ready.link,
+        file: {
+          title: "ملف الدراسة والمخطط — ACTES",
+          url: URL.createObjectURL(pdfBlob(bytes)),
+          media_type: "pdf",
+          blob: pdfBlob(bytes),
+        },
+      },
+    ]);
+    studyDeliveredRef.current = token;
+  }
+
   async function send(text: string, voice = false, option?: string) {
     const q = text.trim();
     if (!q || busy) return;
@@ -213,82 +263,65 @@ export function CatalogAssistant({
     setInput("");
     setBusy(true);
     try {
-      if (quoteToken && quoteResult?.result.step.terminal && wantsStudy(q)) {
-        if (!quotePdfRef.current) throw new Error("أعد تجهيز عرض السعر أولاً");
-        const prep = await prepareStudy({ data: { token: quoteToken } });
-        const { assistantStudyDocument } = await import("@/lib/assistant-study-document");
-        const bytes = await assistantStudyDocument(quoteResult.result, quotePdfRef.current);
-        const { supabase } = await import("@/integrations/supabase/client");
-        const { pdfBlob } = await import("@/lib/file-share");
-        const uploaded = await supabase.storage
-          .from("study-files")
-          .uploadToSignedUrl(prep.path, prep.uploadToken, pdfBlob(bytes), {
-            contentType: "application/pdf",
-          });
-        if (uploaded.error) throw new Error("تعذر رفع الدراسة؛ حاول مجدداً");
-        const ready = await finishStudy({ data: { token: quoteToken, code: prep.code } });
-        setMsgs((m) => [
-          ...m,
-          {
-            role: "assistant",
-            content: `تم تجهيز ملف الدراسة والمخطط الخاص بمنظومتك.\nللتواصل مع فريق ACTES، راسلنا عبر واتساب على **785588400** وأرسل الرمز **${ready.code}**.\n${ready.automaticDelivery ? "سيُرسل الملف آلياً بعد خمس دقائق من استلام الرمز." : "الملف جاهز للتحميل هنا؛ الإرسال الآلي عبر واتساب بانتظار التفعيل، ولا يوجد موعد إرسال مؤكد حالياً."}\nالدراسة تقديرية ببيانات صنعاء المرجعية، وليست مراجعة هندسية ميدانية.`,
-            whatsapp: ready.link,
-            file: {
-              title: "ملف الدراسة والمخطط — ACTES",
-              url: URL.createObjectURL(pdfBlob(bytes)),
-              media_type: "pdf",
-            },
-          },
-        ]);
-        return;
-      }
-      if (
-        option ||
-        wantsQuote(q) ||
-        wantsStudy(q) ||
-        (quoteToken && !quoteResult?.result.step.terminal && !/كتالوج|دليل|مواصفات|كم سعر/.test(q))
-      ) {
-        const r = await quoteTurn({
+      let followup: Awaited<ReturnType<typeof talkQuote>> | undefined;
+      if (option || wantsQuote(q) || wantsStudy(q) || quoteToken) {
+        const r = await quoteMutation.mutateAsync({
           data: {
             ...(quoteToken ? { token: quoteToken } : {}),
             text: q,
+            history: msgs
+              .slice(-16)
+              .map(({ role, content }) => ({ role, content: content.slice(0, 2000) })),
             ...(option ? { option } : {}),
           },
         });
         setQuoteToken(r.token);
-        setQuoteResult(r);
-        let file: Msg["file"];
-        if (r.result.step.terminal && r.quoteNo) {
-          const { quotePdfBase64 } = await import("@/lib/quote-document");
-          const b64 = await quotePdfBase64(
-            r.quoteNo,
-            { name: "", phone: "", city: "" },
-            r.result.lines,
-            r.result.notes,
-          );
-          const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-          quotePdfRef.current = bytes;
-          const { pdfBlob } = await import("@/lib/file-share");
-          file = {
-            title: `عرض سعر ${r.quoteNo} — ACTES`,
-            url: URL.createObjectURL(pdfBlob(bytes)),
-            media_type: "pdf",
-          };
+        productReferenceRef.current = r.productReference;
+        followup = r;
+        if (r.handled) {
+          if (!r.result.step.terminal || r.clarification) quotePdfRef.current = null;
+          let file: Msg["file"];
+          if (r.result.step.terminal && r.quoteNo) {
+            const { quotePdfBase64 } = await import("@/lib/quote-document");
+            const b64 = await quotePdfBase64(
+              r.quoteNo,
+              { name: "", phone: "", city: "" },
+              r.result.lines,
+              r.result.notes,
+            );
+            const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+            quotePdfRef.current = bytes;
+            const { pdfBlob } = await import("@/lib/file-share");
+            file = {
+              title: `عرض سعر ${r.quoteNo} — ACTES`,
+              url: URL.createObjectURL(pdfBlob(bytes)),
+              media_type: "pdf",
+              blob: pdfBlob(bytes),
+            };
+          }
+          setMsgs((m) => [
+            ...m,
+            {
+              role: "assistant",
+              content: file
+                ? "تفضل عرض السعر الرسمي. يمكنك طلب الدراسة والمخطط لهذه المنظومة."
+                : r.clarification ||
+                  [r.result.error, r.result.step.title, r.result.step.description]
+                    .filter(Boolean)
+                    .join("\n"),
+              ...(!r.clarification ? { quote: r } : {}),
+              ...(file ? { file } : {}),
+            },
+          ]);
+          if (file && r.studyRequested && (studyDeliveredRef.current !== r.token || wantsStudy(q)))
+            await deliverStudy(r.token, r.result);
+          return;
         }
-        setMsgs((m) => [
-          ...m,
-          {
-            role: "assistant",
-            content: file
-              ? "تفضل عرض السعر الرسمي. يمكنك طلب الدراسة والمخطط لهذه المنظومة."
-              : [r.result.step.title, r.result.step.description].filter(Boolean).join("\n"),
-            quote: r,
-            ...(file ? { file } : {}),
-          },
-        ]);
-        return;
       }
-      const previous = msgs.filter((m) => m.role === "user").at(-1)?.content;
+      const previous =
+        productReferenceRef.current ||
+        msgs.filter((m) => m.role === "user" && brandOf(m.content)).at(-1)?.content ||
+        msgs.filter((m) => m.role === "user").at(-1)?.content;
       const specs = await findProductSpecifications({
         data: { text: q, ...(previous ? { previous } : {}) },
       });
@@ -306,6 +339,7 @@ export function CatalogAssistant({
                   ? `تفضل، **${f.title}**:`
                   : `**${f.title}** — الملف غير متاح حالياً.`,
                 file: { title: f.title, url: f.url, media_type: f.media_type },
+                ...(followup && !followup.result.step.terminal ? { quote: followup } : {}),
               }
             : f.kind === "ask"
               ? {
@@ -334,7 +368,19 @@ export function CatalogAssistant({
           "content-type": "application/json",
           ...(password ? { "x-actes-assistant-password": password } : {}),
         },
-        body: JSON.stringify({ messages: next.map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({
+          messages: [
+            ...(productReferenceRef.current
+              ? [
+                  {
+                    role: "user",
+                    content: `المنتج المقصود في المتابعة: ${productReferenceRef.current}`,
+                  },
+                ]
+              : []),
+            ...next.slice(-16).map(({ role, content }) => ({ role, content })),
+          ],
+        }),
       });
       if (voice) {
         const at = next.length - 1;
@@ -365,9 +411,25 @@ export function CatalogAssistant({
         const t = out;
         setMsgs((m) => {
           const c = [...m];
-          c[c.length - 1] = { role: "assistant", content: t };
+          c[c.length - 1] = {
+            role: "assistant",
+            content: t,
+            ...(followup && !followup.result.step.terminal ? { quote: followup } : {}),
+          };
           return c;
         });
+      }
+      if (followup && !followup.result.step.terminal) {
+        const reminder = [followup.result.step.title, followup.result.step.description]
+          .filter(Boolean)
+          .join("\n");
+        setMsgs((m) =>
+          m.map((msg, i) =>
+            i === m.length - 1
+              ? { ...msg, content: `${msg.content}\n\nلاستكمال عرضك: ${reminder}` }
+              : msg,
+          ),
+        );
       }
       if (voice && out) speak(out, next.length);
     } catch (error) {
@@ -478,7 +540,15 @@ export function CatalogAssistant({
           </div>
         )}
         {msgs.map((m, i) => (
-          <div key={i} className={`flex ${m.role === "user" ? "justify-start" : "justify-end"}`}>
+          <div
+            key={i}
+            data-testid={
+              i === msgs.length - 1 && m.role === "assistant"
+                ? "assistant-latest-response"
+                : undefined
+            }
+            className={`flex ${m.role === "user" ? "justify-start" : "justify-end"}`}
+          >
             <div
               className={`max-w-[88%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${m.role === "user" ? "bg-primary text-primary-foreground" : "border border-border bg-card"}`}
             >
@@ -532,6 +602,19 @@ export function CatalogAssistant({
                             <Eye className="h-3.5 w-3.5" />
                             فتح
                           </Button>
+                          {m.file.blob && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              aria-label="مشاركة الملف"
+                              onClick={() => {
+                                if (m.file?.blob)
+                                  void shareBlob(m.file.blob, `${m.file.title}.pdf`);
+                              }}
+                            >
+                              <Share2 className="h-3.5 w-3.5" />
+                            </Button>
+                          )}
                           {m.file.media_type !== "youtube" && (
                             <a
                               href={m.file.url}

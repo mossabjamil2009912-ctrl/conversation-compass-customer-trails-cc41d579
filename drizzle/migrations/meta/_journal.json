@@ -239,6 +239,20 @@
       "when": 1797450331200,
       "tag": "0033_assistant_quote_finalize",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797454302845,
+      "tag": "0034_assistant_conversation_revisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1797454440485,
+      "tag": "0035_assistant_revision_conflict_target",
+      "breakpoints": true
     }
   ]
 }

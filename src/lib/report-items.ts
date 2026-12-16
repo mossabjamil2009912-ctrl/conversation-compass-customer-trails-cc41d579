@@ -1,5 +1,6 @@
 // Pulls the real equipment of a request's system from the quote table (BOT_PRESETS),
 // so PVsyst/SLD never invent brands, models or breaker ratings.
+import { reportCategory } from "./report-spec";
 import { BOT_PRESETS, type BotLine } from "@/lib/bot-presets";
 
 const BRANDS: [RegExp, string][] = [
@@ -102,7 +103,7 @@ export type QuoteLine = {
   specs?: string[] | undefined;
 };
 export function itemsFromLines(lines: QuoteLine[]): ReportItems {
-  lines = lines.filter((l) => l.qty > 0);
+  lines = lines.filter((l) => l.qty > 0).map((l) => ({ ...l, category: reportCategory(l) }));
   const out: ReportItems = { equipment: lines };
   const pick = (cat: string) => lines.filter((l) => l.category === cat);
   const one = (ls: QuoteLine[]) => {

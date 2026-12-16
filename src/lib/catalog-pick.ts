@@ -25,13 +25,24 @@ const digits = (s: string) =>
 
 export const brandOf = (s: string) => BRANDS.find(([r]) => r.test(s))?.[1] ?? null;
 
-export const normalizeProductText = (s: string) => digits(s).toLowerCase()
-  .replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/[\u064B-\u065F]/g, "");
+export const normalizeProductText = (s: string) =>
+  digits(s)
+    .toLowerCase()
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/[\u064B-\u065F]/g, "");
 
 export function productRequest(text: string) {
   const t = normalizeProductText(text);
   const kw = t.match(/\d+(?:\.\d+)?/);
-  const brand = brandOf(t) ?? t.replace(/اريد|ابغي|ابغى|هات|ارسل(?:ي|لي)?|اعطني|ممكن|لو سمحت|كتالوج|كاتالوج|catalog|مواصفات|specifications?|specs?|ما هي|ماهي|ما|هي|المنتج|ملف|pdf|كيلو(?:وات)?|ساعة|وات|\d+(?:\.\d+)?|[؟?،,]/gi, " ").trim();
+  const brand =
+    brandOf(t) ??
+    t
+      .replace(
+        /اريد|ابغي|ابغى|هات|ارسل(?:ي|لي)?|اعطني|ممكن|لو سمحت|كتالوج|كاتالوج|catalog|مواصفات|specifications?|specs?|ما هي|ماهي|ما|هي|المنتج|ملف|pdf|كيلو(?:وات)?|ساعة|وات|\d+(?:\.\d+)?|[؟?،,]/gi,
+        " ",
+      )
+      .trim();
   return { brand, kw: kw ? Number(kw[0]) : null };
 }
 
@@ -65,6 +76,25 @@ export function parseCatalogRequest(text: string): { brand: string; kw: number |
   if (!brand) return null;
   const m = t.match(/(\d+(?:\.\d+)?)/);
   return { brand, kw: m ? Number(m[1]) : null };
+}
+
+/** Resolve only an unambiguous document follow-up; never replace an explicitly named product. */
+export function contextualCatalogText(text: string, previous?: string): string {
+  if (!previous || brandOf(text)) return text;
+  const t = normalizeProductText(text);
+  if (/دليله|دليلها|كتالوجه|كتالوجها|ملفه|ملفها|شهادته|ضمانه/.test(t)) {
+    const type = /دليل/.test(t)
+      ? "دليل"
+      : /شهاد/.test(t)
+        ? "شهادة"
+        : /ضمان/.test(t)
+          ? "ضمان"
+          : "كتالوج";
+    return `${type} ${previous}`;
+  }
+  if (/^\s*[\d.]+\s*(?:كيلو|kw|kwh|وات|w)?\s*$/i.test(t))
+    return `${previous.replace(/[\d٠-٩۰-۹]+(?:\.[\d٠-٩۰-۹]+)?/g, "")} ${text}`;
+  return text;
 }
 
 function covers(c: PickCat, kw: number): number {
@@ -140,7 +170,8 @@ export function pickCatalog(
   const mine = cats
     .filter(
       (c) =>
-        c.brand === brand || matchesProductBrand(`${c.title} ${c.keywords}`, brand) ||
+        c.brand === brand ||
+        matchesProductBrand(`${c.title} ${c.keywords}`, brand) ||
         (brand === "fidus" && /fidus|ف[يى]دوس/i.test(`${c.title} ${c.keywords}`)),
     )
     .filter((c) => family.includes(c.doc_type || documentType(c.title)));
