@@ -2,7 +2,10 @@
   "source": {
     "archive": "/mnt/user-uploads/projects/4f6e68ad-274e-4c67-a1ad-c1a08eeae4da/actes-app-clean-20261216-main.zip",
     "sha256": "cb9742852e10d214b810313f731815a934557153e2585f708dba3621d95d2f6c",
-    "mode": "source_archive"
+    "mode": "source_archive",
+    "records_archive": "/mnt/user-uploads/projects/4f6e68ad-274e-4c67-a1ad-c1a08eeae4da/مكان_التخزين_الداخلي_٢_11.zip",
+    "records_sha256": "8ff120bc001e69fb35b9daebd26b3b350bbcc10e3ad2eef78086aead188279f4",
+    "records_mode": "29 semicolon-delimited CSV exports; sanitized structurally before import"
   },
   "destination": {
     "backend": "enabled",
@@ -14,17 +17,67 @@
     "workflows": "copied: sanitized n8n exports and helper scripts retained without changing the active workflow"
   },
   "data": {
-    "source_files": [],
-    "insert_only": true,
-    "verification": "The ZIP contains no source data directory, CSV exports or backup rows. Application records were therefore not transferred; only schema migrations and temporary verification records existed. The temporary engineer record was deleted and a read query confirmed zero remaining test records."
+    "source_csv_files": 29,
+    "unique_tables": 28,
+    "source_rows": 7718,
+    "duplicate_source_file": "The two system_daily exports were identical; only the newer copy was used.",
+    "source_counts": {
+      "acts_engineers": 4,
+      "acts_service_requests": 1,
+      "app_settings": 6,
+      "bot_button_locks": 1006,
+      "bot_texts": 26,
+      "catalog_categories": 7,
+      "catalog_chunks": 71,
+      "catalog_items": 181,
+      "catalog_profiles": 64,
+      "catalogs": 64,
+      "customers": 81,
+      "messages": 2320,
+      "monitored_systems": 46,
+      "noc_presentations": 1,
+      "notifications": 47,
+      "orders": 5,
+      "orders_legacy": 21,
+      "quotes": 55,
+      "report_requests": 3,
+      "station_noc_metadata": 29,
+      "study_sms": 18,
+      "support_tickets": 4,
+      "system_alerts": 35,
+      "system_daily": 86,
+      "system_readings": 3530,
+      "telemetry_poll_state": 1,
+      "telemetry_request_state": 1,
+      "user_team": 5
+    },
+    "mode": "Insert-only ordered batches with conflict checks. Existing records were preserved; current telemetry request/poll state was deliberately not replaced.",
+    "reading_identity": "Imported internal reading IDs were offset by 1,000,000; station ID plus timestamp is the permanent deduplication key.",
+    "catalog_sources": "Blank external catalog source IDs were converted to NULL so all 64 catalogs could coexist without violating uniqueness.",
+    "station_merge": "Migration 0031 moved verification-generated readings/daily/alerts/metadata to historical station IDs and removed only the 29 duplicate station rows created by live monitoring verification.",
+    "final_counts": {
+      "monitored_systems": 46,
+      "system_readings_at_merge": 3551,
+      "system_readings_at_final_verification": 3569,
+      "system_daily_at_final_verification": 88,
+      "duplicate_station_groups": 0,
+      "note": "Eighteen new live readings arrived after the merge; the reading total is operational and may continue increasing."
+    },
+    "historical_orphans_preserved": {
+      "system_readings": 5,
+      "system_daily": 2,
+      "reason": "Their stations were already absent from the source export; no parent stations were invented and no historical measurements were deleted."
+    },
+    "verification": "All 21 ordered chunks plus the catalog repair and station merge succeeded. Source table counts matched after import before the separate verification-station merge."
   },
   "storage": {
     "objects_transferred": 0,
     "destination_buckets": ["crm-attachments", "catalogs", "study-files"],
-    "verification": "All three destination buckets are private and confirmed present. Source storage objects were not included in the ZIP and were not fabricated."
+    "old_signed_links_retained": 56,
+    "verification": "All three destination buckets are private and present. The CSV archive contains storage links and metadata, not storage objects; file availability is not claimed until the user supplies those objects."
   },
   "migrations": {
-    "applied": [
+    "schema": [
       "0000_import_actes_foundation.sql",
       "0001_import_user_team.sql",
       "0002_import_quote_origin.sql",
@@ -35,15 +88,17 @@
       "0007_restore_telemetry_and_noc_functions.sql",
       "0008_align_station_record_requirements.sql"
     ],
-    "order": "reviewed dependency order",
-    "verification": "All nine managed migrations succeeded; destination types regenerated; the latest preview builds report build OK."
+    "records": "0009_import_actes_records_01.sql through 0027_import_actes_records_19.sql; 0028_import_actes_catalogs_null_sources.sql; 0029_import_actes_records_20.sql; 0030_import_actes_records_21.sql",
+    "merge": ["0031_merge_monitoring_verification_stations.sql"],
+    "order": "Reviewed dependency order; failed batches rolled back and were regenerated before continuing.",
+    "verification": "All managed migrations succeeded; destination types regenerated; latest preview builds report build OK."
   },
   "connections": [
-    {"provider": "github", "method": "standard_connector", "status": "linked; GET rate_limit returned HTTP 200", "secret_env_names": ["GITHUB_API_KEY"]},
-    {"provider": "n8n", "method": "standard_connector", "status": "linked; read-only workflow list returned HTTP 200; active workflow unchanged", "secret_env_names": ["N8N_API_KEY"]},
-    {"provider": "firebase_messaging", "method": "standard_connector", "status": "linked with web push public configuration; no notification sent", "secret_env_names": ["FIREBASE_MESSAGING_API_KEY"]},
+    {"provider": "github", "method": "standard_connector", "status": "relinked in the current workspace", "secret_env_names": ["GITHUB_API_KEY"]},
+    {"provider": "n8n", "method": "standard_connector", "status": "relinked in the current workspace; active workflow unchanged", "secret_env_names": ["N8N_API_KEY"]},
+    {"provider": "firebase_messaging", "method": "standard_connector", "status": "user_declined_relink_in_current_workspace; not linked and no notification sent", "secret_env_names": []},
     {"provider": "whatsapp", "method": "standard_connector", "status": "user_declined; not linked and callback destination unchanged", "secret_env_names": []},
-    {"provider": "solis_deye_huawei_quickconnect", "method": "encrypted_project_secrets", "status": "values stored; provider reads not exercised because no source stations were supplied", "secret_env_names": ["SOLIS_KEY_ID", "SOLIS_KEY_SECRET", "DEYE_APP_ID", "DEYE_APP_SECRET", "DEYE_EMAIL", "DEYE_PASSWORD", "DEYE_EMAIL_2", "DEYE_PASSWORD_2", "HUAWEI_USERNAME", "HUAWEI_PASSWORD", "QUICKCONNECT_API_KEY"]}
+    {"provider": "solis_deye_huawei_quickconnect", "method": "encrypted_project_secrets", "status": "values stored; live monitoring verification produced station readings that were merged into historical stations", "secret_env_names": ["SOLIS_KEY_ID", "SOLIS_KEY_SECRET", "DEYE_APP_ID", "DEYE_APP_SECRET", "DEYE_EMAIL", "DEYE_PASSWORD", "DEYE_EMAIL_2", "DEYE_PASSWORD_2", "HUAWEI_USERNAME", "HUAWEI_PASSWORD", "QUICKCONNECT_API_KEY"]}
   ],
   "secrets": {
     "requested_names": ["DASHBOARD_PASSWORD", "NOC_EDIT_PASSWORD", "BOT_INGEST_SECRET", "ENGINEER_ADDER_CODE", "FLOW_PIN", "QUOTE_SESSION_SECRET", "NOC_EDIT_SESSION_SECRET"],
@@ -53,12 +108,12 @@
   "scheduled_jobs": {
     "imported_handlers": ["github-backup", "telemetry-poll", "catalog-sync", "station-weekly", "study-sms"],
     "destination_schedules": [],
-    "verification": "No timing definitions were present in the archive, so no schedule was invented or activated."
+    "verification": "No timing definitions were present in either archive, so no schedule was invented or activated."
   },
   "tests": {
     "full_suite": "142 files, 878 tests passed",
     "final_targeted_suite": "2 files, 6 tests passed",
-    "browser": "Admin authentication and engineer CRUD passed with read-back. Customer, catalogs, NOC and /acts/join rendered real content with zero console/page errors. Push delivery, provider station reads, bot cutover and real engineer registration were not exercised.",
-    "build": "Latest observability entries report build OK; runtime-errors.log is empty."
+    "browser": "Admin authentication and engineer CRUD passed with read-back. Imported-data browser check passed with zero console/page errors: 442 catalog cards, 3 approved engineer cards, and 77 sales customers. The customer total is 81 when two active support customers and two deleted customers are included. Push delivery, bot cutover and real engineer registration were not exercised.",
+    "build": "Latest observability entries report build OK."
   }
 }

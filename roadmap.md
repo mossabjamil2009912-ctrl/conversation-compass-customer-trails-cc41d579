@@ -2,21 +2,26 @@
 
 ## Completed
 - [x] Imported the application source, documentation, workflows and 1,082 media pointer files without replacing destination-owned Cloud/auth files.
-- [x] Preserved the destination dependency manifest and lockfile; installed the imported runtime and development dependencies while keeping the pinned TanStack versions.
-- [x] Applied all nine reviewed schema stages through managed migrations and regenerated destination database types.
+- [x] Preserved the destination dependency manifest and lockfile; installed imported dependencies while keeping pinned TanStack versions.
+- [x] Applied all nine reviewed schema stages and regenerated destination database types.
 - [x] Rebound media references to the current project and restored the ACTES favicon.
 - [x] Created private `crm-attachments`, `catalogs` and `study-files` storage buckets.
-- [x] Stored the requested access and provider secrets encrypted; generated the two session secrets locally.
-- [x] Linked and verified GitHub, n8n and Firebase Cloud Messaging; preserved gateway-backed calls.
-- [x] Verified 878 tests in 142 files, then reran the six navigation/PWA tests after the final changes.
-- [x] Browser-tested admin login plus engineer create, read, update and delete, with no temporary records left behind.
-- [x] Waited for and visually verified the customer, catalogs, NOC and engineer self-registration screens with no browser errors.
+- [x] Stored access/provider secrets encrypted and generated the two session secrets locally without exposing their values.
+- [x] Imported 29 CSV files representing 28 unique tables and 7,718 source rows through migrations 0009–0030, using insert-only batches and conflict checks.
+- [x] Preserved the current telemetry request/poll state and existing records; imported reading IDs were offset by 1,000,000 and readings were deduplicated by station and timestamp.
+- [x] Merged the 29 station rows created by live monitoring verification into their historical counterparts. Final verification: 46 stations, 88 daily rows and no duplicate station groups; readings were 3,551 at merge and 3,569 at final verification as new live readings arrived.
+- [x] Verified imported UI data: 442 catalog cards (the 64 imported catalog IDs match the bundled library), 3 approved engineers plus one registration request, and 77 sales customers; two active support customers and two deleted customers account for the full 81.
+- [x] Verified 878 tests in 142 files, then reran the six navigation/PWA tests after the final code changes; latest builds report build OK.
+- [x] Browser-tested admin login and engineer CRUD with no temporary test records left behind.
 - [x] Restored `/acts/join` to the imported registration form and kept offline registration disabled in preview/iframe contexts.
+- [x] Relinked GitHub and n8n in the current workspace without changing the active workflow.
 
 ## Waiting on source material or explicit cutover
-- [ ] Import source database rows after the user uploads the old project's CSV/backup export; none were present in the ZIP.
-- [ ] Import old private storage objects after the user supplies their files and manifest; the new buckets are intentionally empty.
-- [ ] Restore `crm-attachments/desktop/ACTES-CRM.exe` if the Windows executable is required; it was not included in the ZIP.
-- [ ] Recreate scheduled jobs after obtaining their timings; the archive contains the handlers but no schedule definitions, and the destination currently has none.
-- [ ] Publish and verify the new public endpoints before any bot callback cutover; the active n8n workflow remains unchanged.
-- [ ] WhatsApp connector was declined by the user and was not linked; no incoming-message destination was changed.
+- [ ] Import old private storage objects after the user supplies their files and manifest; the new buckets remain empty and 56 old signed storage links were retained without claiming their files work.
+- [ ] Restore `crm-attachments/desktop/ACTES-CRM.exe` if required; the Windows executable was not included in either ZIP.
+- [ ] Recreate scheduled jobs after obtaining their timings; handlers exist but the archives contain no schedule definitions.
+- [ ] Publish and verify the new public endpoints, update the preview origin where required, then perform any bot callback cutover; the active n8n workflow remains unchanged.
+
+## Preserved source-data conditions and user decisions
+- Five reading rows and two daily rows whose stations were already absent from the export remain unchanged; no stations were invented for them.
+- Firebase re-linking and WhatsApp linking were declined by the user in the current workspace; neither is linked and no incoming-message destination was changed.
