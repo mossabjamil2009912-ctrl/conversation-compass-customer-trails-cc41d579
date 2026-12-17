@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Home, UtilityPole, Fuel, Moon, Sun, Zap } from "lucide-react";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import {
   batteryBand,

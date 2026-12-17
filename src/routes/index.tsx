@@ -99,11 +99,11 @@ import {
 import { ActsAdmin } from "@/components/ActsAdmin";
 import { ChatActions, DeletedChats, useLongPress } from "@/components/ChatDelete";
 import { Users as UsersIcon } from "lucide-react";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
-import logoCleanAsset from "@/assets/actes-logo-clean.png.asset.json";
+import logoCleanAsset from "@/assets/actes-logo-clean.png.local.json";
 const logoClean = logoCleanAsset.url;
-import logoWhiteAsset from "@/assets/actes-logo-white.png.asset.json";
+import logoWhiteAsset from "@/assets/actes-logo-white.png.local.json";
 const logoWhite = logoWhiteAsset.url;
 import { AccessLogin } from "@/components/AccessLogin";
 import { getAccess, logoutAccess } from "@/lib/quote-access.functions";

@@ -22,11 +22,11 @@ import { StationDisplay } from "./station/StationDisplay";
 import { StationPortalShare } from "./StationPortalShare";
 
 import { stationText } from "./station/station-units";
-import actesDefault from "@/assets/actes-station-default.png.asset.json";
-import lipowerLogo from "@/assets/lipower-monitoring-logo.png.asset.json";
-import sungrowLogo from "@/assets/sungrow-monitoring-logo.svg.asset.json";
-import sinexcelLogo from "@/assets/sinexcel-monitoring-logo.png.asset.json";
-import pylontechLogo from "@/assets/pylontech-monitoring-logo.png.asset.json";
+import actesDefault from "@/assets/actes-station-default.png.local.json";
+import lipowerLogo from "@/assets/lipower-monitoring-logo.png.local.json";
+import sungrowLogo from "@/assets/sungrow-monitoring-logo.svg.local.json";
+import sinexcelLogo from "@/assets/sinexcel-monitoring-logo.png.local.json";
+import pylontechLogo from "@/assets/pylontech-monitoring-logo.png.local.json";
 
 const agencyFilterLogos = {
   lipower: lipowerLogo.url,

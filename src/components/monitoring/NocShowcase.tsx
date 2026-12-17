@@ -11,9 +11,9 @@ import { NocMapViewport } from "./NocMapViewport";
 import { NocCityLabel } from "./NocCityLabel";
 import { useNocPresentationValue } from "./NocPresentationSync";
 import { NocEditable } from "./NocEditable";
-import mapImg from "@/assets/yemen-transparent.png.asset.json";
-import agencyLogos from "@/assets/actes-agency-logos-transparent.png.asset.json";
-import tickerLogo from "@/assets/actes-ticker-logo.png.asset.json";
+import mapImg from "@/assets/yemen-transparent.png.local.json";
+import agencyLogos from "@/assets/actes-agency-logos-transparent.png.local.json";
+import tickerLogo from "@/assets/actes-ticker-logo.png.local.json";
 
 type Summary = ReturnType<typeof nocSummary>;
 type Row = Summary["rows"][number];

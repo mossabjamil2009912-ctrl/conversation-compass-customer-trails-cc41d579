@@ -18,7 +18,7 @@ import {
 import { ChevronLeft, ChevronRight, RefreshCw, FileText, CalendarIcon } from "lucide-react";
 import { format, parseISO } from "date-fns";
 import { ar } from "date-fns/locale";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import { stationView } from "@/lib/monitoring.functions";
 import type { StationOverview } from "@/lib/telemetry/solis.server";

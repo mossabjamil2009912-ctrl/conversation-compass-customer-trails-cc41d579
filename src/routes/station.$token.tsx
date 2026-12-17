@@ -6,7 +6,7 @@ import { StationDisplay } from "@/components/monitoring/station/StationDisplay";
 import { StationView } from "@/components/monitoring/station/StationView";
 import { StationPortalService } from "@/components/monitoring/StationPortalService";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/actes-station-default.png.asset.json";
+import logo from "@/assets/actes-station-default.png.local.json";
 
 const options = (token: string) =>
   queryOptions({

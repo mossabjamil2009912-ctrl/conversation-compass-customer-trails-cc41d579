@@ -324,12 +324,12 @@
 
 /* خلفية شاشة المحادثة: نقشة تتكرر، وقابلة للنهار والليل */
 .chat-bg {
-  background-image: url("/__l5e/assets-v1/007fe3dd-a858-4858-a313-e78dbea38943/actes-chat-bg.webp");
+  background-image: url("/media/actes-chat-bg.webp");
   background-size: 420px 420px;
   background-repeat: repeat;
 }
 .dark .chat-bg {
-  background-image: url("/__l5e/assets-v1/2fd10c02-6e77-4937-8385-469d1d87f373/actes-chat-bg-dark.webp");
+  background-image: url("/media/actes-chat-bg-dark.webp");
 }
 
 /* دائرة المساعد: شعار أكتس يدور داخل الدائرة ويتلون باستمرار */

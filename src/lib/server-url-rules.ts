@@ -15,6 +15,18 @@ export const FRONTEND_ALIAS_HOSTS = [
   "id-preview--0f7a729a-bb46-4887-b594-135cdc1b457a.lovable.app",
 ];
 
+// Web imports use their own deployment; native shells keep an explicit service setting.
+export function deploymentFrontendUrl(origin: string): string {
+  try {
+    const url = new URL(origin);
+    if (/^https?:$/.test(url.protocol) && !LEGACY_FRONTEND_HOSTS.includes(url.host))
+      return url.origin;
+  } catch {
+    // Native/custom protocols do not identify a web server.
+  }
+  return DEFAULT_FRONTEND_URL;
+}
+
 // Keep imported settings intact while resolving source-project addresses locally.
 export function resolveFrontendUrl(input: string | null | undefined): string {
   const normalized = input ? normalizeServerUrl(input) : null;

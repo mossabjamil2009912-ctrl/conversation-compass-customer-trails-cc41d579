@@ -22,7 +22,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import watermarkLogoAsset from "@/assets/actes-logo-clean.png.asset.json";
+import watermarkLogoAsset from "@/assets/actes-logo-clean.png.local.json";
 const watermarkLogo = watermarkLogoAsset.url;
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -136,7 +136,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      { rel: "apple-touch-icon", sizes: "180x180", href: "/__l5e/assets-v1/49aed6c7-5a77-4b46-8e5a-f8f5af5ce326/apple-touch-icon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/media/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,

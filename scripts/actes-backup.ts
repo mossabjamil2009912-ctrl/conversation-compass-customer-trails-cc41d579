@@ -79,6 +79,7 @@ export function parseBackup(sql: string): BackupTable[] {
 }
 
 const parents: Record<string, string[]> = {
+  assistant_quote_sessions: ["quotes"], assistant_study_requests: ["assistant_quote_sessions"],
   acts_review_reports: ["acts_reviews"], acts_reviews: ["acts_service_requests", "acts_engineers"],
   acts_service_requests: ["customers", "acts_engineers"], catalog_chunks: ["catalogs"],
   catalog_profiles: ["catalogs"], catalogs: ["catalog_categories"], messages: ["customers"],

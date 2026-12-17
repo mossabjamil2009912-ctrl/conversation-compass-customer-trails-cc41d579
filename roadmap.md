@@ -57,3 +57,10 @@
 - Published study endpoint authenticated probe returned a missing-code response; the active n8n v35 workflow has 69 nodes and no assistant-study branch. Prepared its branch in temporary storage only. GitHub and n8n were relinked and verified after the latest workspace move.
 - Mobile browser verification: one message containing bill + day/night ratio produced the PDF immediately; actual download and opening/closing the in-chat PDF viewer passed on a 390px phone viewport.
 - Full project test suite passed: 914 tests across 148 files; latest app check reports build OK.
+
+## Portable GitHub source
+- [ ] Materialize application logos, fonts and UI media as source-controlled files; preserve the approved remote product library.
+- [ ] Add repeatable offline import verification and secure last-stage setup instructions.
+- [ ] Prevent imported frontend settings from redirecting a new deployment to the source.
+- [ ] Verify tests/browser and commit changes for GitHub sync.
+- [ ] Restore the complete latest data/accounts after the owner supplies the official Cloud export; private storage files require a separate export.

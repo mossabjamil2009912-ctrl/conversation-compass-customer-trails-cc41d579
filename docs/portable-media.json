@@ -1,0 +1,530 @@
+[
+  {
+    "path": "public/media/actes-agency-logos-transparent.png",
+    "size": 26869
+  },
+  {
+    "path": "public/media/actes-agency-logos.png",
+    "size": 51616
+  },
+  {
+    "path": "public/media/actes-chat-bg-dark.webp",
+    "size": 4470
+  },
+  {
+    "path": "public/media/actes-chat-bg.webp",
+    "size": 3852
+  },
+  {
+    "path": "public/media/actes-logo-clean.png",
+    "size": 163408
+  },
+  {
+    "path": "public/media/actes-logo-white.png",
+    "size": 97772
+  },
+  {
+    "path": "public/media/actes-logo.png",
+    "size": 163408
+  },
+  {
+    "path": "public/media/actes-station-default.png",
+    "size": 6932
+  },
+  {
+    "path": "public/media/actes-ticker-logo.png",
+    "size": 13152
+  },
+  {
+    "path": "public/media/actes-wa-bg.png",
+    "size": 845404
+  },
+  {
+    "path": "public/media/actes-wallboard-transparent.png",
+    "size": 11540
+  },
+  {
+    "path": "public/media/actes_logo_header.png",
+    "size": 13050
+  },
+  {
+    "path": "public/media/aljabali-plastics-logo.png",
+    "size": 1232267
+  },
+  {
+    "path": "public/media/alnasser-university-logo.png",
+    "size": 25744
+  },
+  {
+    "path": "public/media/emirates-university-logo.png",
+    "size": 109593
+  },
+  {
+    "path": "public/media/lipower-monitoring-logo.png",
+    "size": 3231
+  },
+  {
+    "path": "public/media/noc-epic-energy.mp3",
+    "size": 746302
+  },
+  {
+    "path": "public/media/noc-synthwave.mp3",
+    "size": 703671
+  },
+  {
+    "path": "public/media/noc-tech-pulse.mp3",
+    "size": 746302
+  },
+  {
+    "path": "public/media/ocean-gas-logo.png",
+    "size": 1148975
+  },
+  {
+    "path": "public/media/pylontech-monitoring-logo.png",
+    "size": 5985
+  },
+  {
+    "path": "public/media/sinexcel-monitoring-logo.png",
+    "size": 4474
+  },
+  {
+    "path": "public/media/solar_farm_sunset.webp",
+    "size": 58688
+  },
+  {
+    "path": "public/media/sungrow-monitoring-logo.svg",
+    "size": 4868
+  },
+  {
+    "path": "public/media/tuntic-university-logo.png",
+    "size": 82820
+  },
+  {
+    "path": "public/media/yemen-transparent.png",
+    "size": 1410963
+  },
+  {
+    "path": "public/media/yemen_map_glow.webp",
+    "size": 135988
+  },
+  {
+    "path": "public/media/zhamran-center-logo.jpg",
+    "size": 22091
+  },
+  {
+    "path": "public/media/zhamran-station.jpg",
+    "size": 22091
+  },
+  {
+    "path": "public/media/apple-touch-icon.png",
+    "size": 21009
+  },
+  {
+    "path": "public/media/customer-icon-192.png",
+    "size": 10148
+  },
+  {
+    "path": "public/media/customer-icon-512.png",
+    "size": 42322
+  },
+  {
+    "path": "public/media/favicon.png",
+    "size": 2761
+  },
+  {
+    "path": "public/media/icon-192.png",
+    "size": 23299
+  },
+  {
+    "path": "public/media/icon-512.png",
+    "size": 119088
+  },
+  {
+    "path": "public/media/quote-header.jpg",
+    "size": 115185
+  },
+  {
+    "path": "public/media/quote-qr.jpg",
+    "size": 14098
+  },
+  {
+    "path": "public/media/control1.jpg",
+    "size": 112278
+  },
+  {
+    "path": "public/media/design1.jpg",
+    "size": 121231
+  },
+  {
+    "path": "public/media/design2.jpg",
+    "size": 115629
+  },
+  {
+    "path": "public/media/design3.jpg",
+    "size": 124687
+  },
+  {
+    "path": "public/media/e1.jpg",
+    "size": 68980
+  },
+  {
+    "path": "public/media/e10.jpg",
+    "size": 56237
+  },
+  {
+    "path": "public/media/e11.jpg",
+    "size": 70894
+  },
+  {
+    "path": "public/media/e12.jpg",
+    "size": 69936
+  },
+  {
+    "path": "public/media/e2.jpg",
+    "size": 74387
+  },
+  {
+    "path": "public/media/e3.jpg",
+    "size": 71233
+  },
+  {
+    "path": "public/media/e4.jpg",
+    "size": 75496
+  },
+  {
+    "path": "public/media/e5.jpg",
+    "size": 68952
+  },
+  {
+    "path": "public/media/e6.jpg",
+    "size": 71875
+  },
+  {
+    "path": "public/media/e7.jpg",
+    "size": 65658
+  },
+  {
+    "path": "public/media/e8.jpg",
+    "size": 63873
+  },
+  {
+    "path": "public/media/e9.jpg",
+    "size": 81102
+  },
+  {
+    "path": "public/media/elec1.jpg",
+    "size": 127603
+  },
+  {
+    "path": "public/media/hv1.jpg",
+    "size": 171455
+  },
+  {
+    "path": "public/media/hv2.jpg",
+    "size": 125985
+  },
+  {
+    "path": "public/media/hv3.jpg",
+    "size": 137123
+  },
+  {
+    "path": "public/media/lv1.jpg",
+    "size": 164855
+  },
+  {
+    "path": "public/media/lv2.jpg",
+    "size": 180033
+  },
+  {
+    "path": "public/media/lv3.jpg",
+    "size": 203059
+  },
+  {
+    "path": "public/media/mech1.jpg",
+    "size": 164513
+  },
+  {
+    "path": "public/media/telecom1.jpg",
+    "size": 98705
+  },
+  {
+    "path": "public/media/telecom2.jpg",
+    "size": 162883
+  },
+  {
+    "path": "public/media/telecom3.jpg",
+    "size": 131510
+  },
+  {
+    "path": "public/media/cairo-ar.woff2",
+    "size": 30896
+  },
+  {
+    "path": "public/media/cairo-la.woff2",
+    "size": 33820
+  },
+  {
+    "path": "public/media/pdf-cairo-ar-b.ttf",
+    "size": 41088
+  },
+  {
+    "path": "public/media/pdf-cairo-ar-r.ttf",
+    "size": 40928
+  },
+  {
+    "path": "public/media/pdf-cairo-ar-x.ttf",
+    "size": 41112
+  },
+  {
+    "path": "public/media/pdf-cairo-la-b.ttf",
+    "size": 33676
+  },
+  {
+    "path": "public/media/pdf-cairo-la-r.ttf",
+    "size": 33672
+  },
+  {
+    "path": "public/media/pdf-cairo-la-x.ttf",
+    "size": 33672
+  },
+  {
+    "path": "public/media/01-hv-control.jpg",
+    "size": 187188
+  },
+  {
+    "path": "public/media/02-mccb-box.jpg",
+    "size": 1441133
+  },
+  {
+    "path": "public/media/03-earthing.jpg",
+    "size": 190077
+  },
+  {
+    "path": "public/media/04-co2.jpg",
+    "size": 214075
+  },
+  {
+    "path": "public/media/05-fireball.jpg",
+    "size": 192332
+  },
+  {
+    "path": "public/media/06-mounting.jpg",
+    "size": 193346
+  },
+  {
+    "path": "public/media/07-accessories.jpg",
+    "size": 1569112
+  },
+  {
+    "path": "public/media/08-installation.jpg",
+    "size": 205526
+  },
+  {
+    "path": "public/media/actes-104kwh-powercube-m1.jpg",
+    "size": 1391250
+  },
+  {
+    "path": "public/media/actes-112kwh-heroee.jpg",
+    "size": 1351508
+  },
+  {
+    "path": "public/media/actes-313kwh-pylontech.jpg",
+    "size": 1438255
+  },
+  {
+    "path": "public/media/actes-61-5kwh-powercube.jpg",
+    "size": 1402203
+  },
+  {
+    "path": "public/media/actes-ac-1p.jpg",
+    "size": 141047
+  },
+  {
+    "path": "public/media/actes-ac-3p-100a.jpg",
+    "size": 158039
+  },
+  {
+    "path": "public/media/actes-ac-3p-175a.jpg",
+    "size": 177863
+  },
+  {
+    "path": "public/media/actes-ac-3p.jpg",
+    "size": 149853
+  },
+  {
+    "path": "public/media/actes-cable-10.jpg",
+    "size": 166111
+  },
+  {
+    "path": "public/media/actes-cable-6.jpg",
+    "size": 151500
+  },
+  {
+    "path": "public/media/actes-cable-earth-16.jpg",
+    "size": 166813
+  },
+  {
+    "path": "public/media/actes-cable-earth-6.jpg",
+    "size": 149602
+  },
+  {
+    "path": "public/media/actes-cable-flex-4x50.jpg",
+    "size": 144776
+  },
+  {
+    "path": "public/media/actes-dc-1.jpg",
+    "size": 139765
+  },
+  {
+    "path": "public/media/actes-dc-2.jpg",
+    "size": 147806
+  },
+  {
+    "path": "public/media/actes-dc-3.jpg",
+    "size": 155276
+  },
+  {
+    "path": "public/media/actes-dc-4-4.jpg",
+    "size": 188673
+  },
+  {
+    "path": "public/media/actes-dc-4.jpg",
+    "size": 156174
+  },
+  {
+    "path": "public/media/battery-hithium-12v-314ah.jpg",
+    "size": 1379988
+  },
+  {
+    "path": "public/media/battery-hithium-legnd-16kwh.jpg",
+    "size": 1352771
+  },
+  {
+    "path": "public/media/battery-pylontech-12v-100ah.jpg",
+    "size": 101333
+  },
+  {
+    "path": "public/media/battery-pylontech-12v-200ah.jpg",
+    "size": 1385789
+  },
+  {
+    "path": "public/media/battery-pylontech-fidus-16kwh.jpg",
+    "size": 1355433
+  },
+  {
+    "path": "public/media/battery-pylontech-uf5000-5.12kwh.jpg",
+    "size": 1366912
+  },
+  {
+    "path": "public/media/deye-12kw-1ph.jpg",
+    "size": 74483
+  },
+  {
+    "path": "public/media/deye-12kw-3ph.png",
+    "size": 1690434
+  },
+  {
+    "path": "public/media/deye-16kw-1ph.jpg",
+    "size": 72839
+  },
+  {
+    "path": "public/media/deye-16kw-3ph.jpg",
+    "size": 62155
+  },
+  {
+    "path": "public/media/deye-20kw-3ph.jpg",
+    "size": 66260
+  },
+  {
+    "path": "public/media/deye-50kw-3ph.jpg",
+    "size": 76499
+  },
+  {
+    "path": "public/media/deye-80kw-3ph.png",
+    "size": 14004
+  },
+  {
+    "path": "public/media/deye-8kw-1ph.jpg",
+    "size": 74098
+  },
+  {
+    "path": "public/media/lipower-1.6kw-12v.jpg",
+    "size": 74000
+  },
+  {
+    "path": "public/media/lipower-6.2kw-48v.jpg",
+    "size": 79180
+  },
+  {
+    "path": "public/media/solis-125kw-3ph.png",
+    "size": 122070
+  },
+  {
+    "path": "public/media/solis-50kw-3ph.jpg",
+    "size": 62190
+  },
+  {
+    "path": "public/media/suntech-595w.jpg",
+    "size": 217227
+  },
+  {
+    "path": "public/media/suntech-720w.jpg",
+    "size": 228558
+  },
+  {
+    "path": "public/media/FoxitDingbats.pfb",
+    "size": 29513
+  },
+  {
+    "path": "public/media/FoxitFixed.pfb",
+    "size": 17597
+  },
+  {
+    "path": "public/media/FoxitFixedBold.pfb",
+    "size": 18055
+  },
+  {
+    "path": "public/media/FoxitFixedBoldItalic.pfb",
+    "size": 19151
+  },
+  {
+    "path": "public/media/FoxitFixedItalic.pfb",
+    "size": 18746
+  },
+  {
+    "path": "public/media/FoxitSerif.pfb",
+    "size": 19469
+  },
+  {
+    "path": "public/media/FoxitSerifBold.pfb",
+    "size": 19395
+  },
+  {
+    "path": "public/media/FoxitSerifBoldItalic.pfb",
+    "size": 20733
+  },
+  {
+    "path": "public/media/FoxitSerifItalic.pfb",
+    "size": 21227
+  },
+  {
+    "path": "public/media/FoxitSymbol.pfb",
+    "size": 16729
+  },
+  {
+    "path": "public/media/LiberationSans-Bold.ttf",
+    "size": 137052
+  },
+  {
+    "path": "public/media/LiberationSans-BoldItalic.ttf",
+    "size": 135124
+  },
+  {
+    "path": "public/media/LiberationSans-Italic.ttf",
+    "size": 162036
+  },
+  {
+    "path": "public/media/LiberationSans-Regular.ttf",
+    "size": 139512
+  }
+]

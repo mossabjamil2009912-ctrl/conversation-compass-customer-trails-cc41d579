@@ -1,0 +1,183 @@
+{
+  "kind": "partial-table-csv-snapshot",
+  "source": "owner-uploaded 2026-12-17",
+  "includes_auth_accounts": false,
+  "includes_private_storage": false,
+  "credentials_omitted": 1,
+  "tables": [
+    {
+      "table": "user_team",
+      "file": "user_team.csv",
+      "rows": 5,
+      "sha256": "3a780c3443814ffd71829bc1af7c4967227113eb9a325b2fd35e65e2f34be833"
+    },
+    {
+      "table": "telemetry_request_state",
+      "file": "telemetry_request_state.csv",
+      "rows": 1,
+      "sha256": "8aa8575ddcef942113a572b769c3bbdd4e1633ca41222007f03477a4f7db545a"
+    },
+    {
+      "table": "telemetry_poll_state",
+      "file": "telemetry_poll_state.csv",
+      "rows": 1,
+      "sha256": "fe30c3e6bb9d4bea14c7e5b765732f25d02e77a5944c54bec5be6b54b6a998a3"
+    },
+    {
+      "table": "system_readings",
+      "file": "system_readings.csv",
+      "rows": 3587,
+      "sha256": "587082db0a488185bf85a943471cfd65c18fb548de708029175907cb75045fc6"
+    },
+    {
+      "table": "system_daily",
+      "file": "system_daily.csv",
+      "rows": 88,
+      "sha256": "cf71b24a5de0dfa6992f769fb33501ed6c55aeaefdaeecf1d8f3a0460be5ee86"
+    },
+    {
+      "table": "system_alerts",
+      "file": "system_alerts.csv",
+      "rows": 35,
+      "sha256": "28331d57984f5da27d01a0e40908821fe2a02e5f81b6ddd51ac169e93df01026"
+    },
+    {
+      "table": "support_tickets",
+      "file": "support_tickets.csv",
+      "rows": 4,
+      "sha256": "be1152e2996d12007637f8c07962b2105c183a5f8990d2ec5961f20e77e2e21c"
+    },
+    {
+      "table": "study_sms",
+      "file": "study_sms.csv",
+      "rows": 18,
+      "sha256": "85d4541167dbaf05c43d178bfc7637ac1234f0581758672d8c376d46e165e5b3"
+    },
+    {
+      "table": "station_noc_metadata",
+      "file": "station_noc_metadata.csv",
+      "rows": 29,
+      "sha256": "308f0a059631b1b266599f87eb1beac3d8d09eb86185d4b5728fc83c1d3b92cc"
+    },
+    {
+      "table": "report_requests",
+      "file": "report_requests.csv",
+      "rows": 3,
+      "sha256": "ab0fad36c33bae06479338d3e21e76989597ddc031fa9ebf79fc4e02f0dceea4"
+    },
+    {
+      "table": "quotes",
+      "file": "quotes.csv",
+      "rows": 74,
+      "sha256": "81561135ac7afd0cef7914632310bb8882dd08ff1912e0e16c06b60e457f479a"
+    },
+    {
+      "table": "orders_legacy",
+      "file": "orders_legacy.csv",
+      "rows": 21,
+      "sha256": "83563693044add9671d1fe8b686cfd1fe00cc9b59bc1da1f6718ce8e0141c661"
+    },
+    {
+      "table": "orders",
+      "file": "orders.csv",
+      "rows": 6,
+      "sha256": "d069be8e18b290f68cd650ac8e3200f39a526bc2174da362080ec4d2c0238d0c"
+    },
+    {
+      "table": "notifications",
+      "file": "notifications.csv",
+      "rows": 47,
+      "sha256": "946d47e7f854efe85896b958d64561f8f9dc8555c74b3e018f67b01783fd553b"
+    },
+    {
+      "table": "noc_presentations",
+      "file": "noc_presentations.csv",
+      "rows": 1,
+      "sha256": "55ad67a88c46f39d848fddae9335c487e121f019922ce3abb63ebcae0a38f2f8"
+    },
+    {
+      "table": "monitored_systems",
+      "file": "monitored_systems.csv",
+      "rows": 46,
+      "sha256": "7388bdab0685502296dd31020573b3256bf45fac1fa16587239d3630fbb8baff"
+    },
+    {
+      "table": "customers",
+      "file": "customers.csv",
+      "rows": 81,
+      "sha256": "0d083e271f8874f81b5f177591b585acabe4a04c93f28326c7a375a52e4e5d5d"
+    },
+    {
+      "table": "catalogs",
+      "file": "catalogs.csv",
+      "rows": 61,
+      "sha256": "d4f2ef3d80473f3cdccd82e85f721e48ba18b49dd38fb13ab57793a7f2fb0d80"
+    },
+    {
+      "table": "catalog_profiles",
+      "file": "catalog_profiles.csv",
+      "rows": 61,
+      "sha256": "c8d3f470a82c78b5b01b445e23c1f311f65c231501b92ac753c317efb3b56b26"
+    },
+    {
+      "table": "catalog_items",
+      "file": "catalog_items.csv",
+      "rows": 181,
+      "sha256": "f097deaddee5c50cc66491a8ba5f230ca9e0714aee26c86cd19fdc568f372154"
+    },
+    {
+      "table": "catalog_chunks",
+      "file": "catalog_chunks.csv",
+      "rows": 66,
+      "sha256": "88cf9fbbc8bde6b7886eff6128db8fffabd859404e807caafabc3e8bbb5dd04d"
+    },
+    {
+      "table": "catalog_categories",
+      "file": "catalog_categories.csv",
+      "rows": 7,
+      "sha256": "25f782b23a60cff2ec6ef18773d5ab7e4cfd3b2787c95eeea51eb081f5f5152a"
+    },
+    {
+      "table": "bot_texts",
+      "file": "bot_texts.csv",
+      "rows": 26,
+      "sha256": "436edbc6699f98c19cbb306b56b5a64b2948bf49fcd1cbbcc5cf598a26ec2c80"
+    },
+    {
+      "table": "assistant_study_requests",
+      "file": "assistant_study_requests.csv",
+      "rows": 7,
+      "sha256": "b5cd1be84a32dc03b9d5a64e3f3ba34e1b75d8276dcd98f72d16fdc58dcace0a"
+    },
+    {
+      "table": "bot_button_locks",
+      "file": "bot_button_locks.csv",
+      "rows": 1006,
+      "sha256": "b59289ecbd3e5f3db3b3e2ba365c08afa0f1ba9c0911d54a3b94c57db136d90d"
+    },
+    {
+      "table": "assistant_quote_sessions",
+      "file": "assistant_quote_sessions.csv",
+      "rows": 26,
+      "sha256": "eb4208e58681f028bd1ef90d518da0156114814a119d37d4f35db9ae3b23f73c"
+    },
+    {
+      "table": "app_settings",
+      "file": "app_settings.csv",
+      "rows": 6,
+      "sha256": "95bd7e9d487a4a6fdda80c2d68c652a4cd8afb04d793ae16ab241f2caaeca9c6"
+    },
+    {
+      "table": "acts_service_requests",
+      "file": "acts_service_requests.csv",
+      "rows": 1,
+      "sha256": "71c339e1385e6bce740a9e6fda369f47d139dabd500b2df4b1127bc4dc43cd30"
+    },
+    {
+      "table": "acts_engineers",
+      "file": "acts_engineers.csv",
+      "rows": 4,
+      "sha256": "3baa266b955fa38652c9b0b45cd2ddea50abb5f50b924b88c1eb2a3060cc4b01"
+    }
+  ]
+}

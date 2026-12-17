@@ -26,7 +26,7 @@ import {
   supportStart,
   supportState,
 } from "@/lib/customer-support.functions";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import { MySystem, useMySystems } from "@/components/monitoring/MySystem";
 

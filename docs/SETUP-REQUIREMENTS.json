@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "secret_values_included": false,
   "automatic_cards_guaranteed": false,
   "user_supplied_secrets": [
@@ -25,7 +25,8 @@
   "optional_secrets": [
     "ENGINEER_ADDER_CODE",
     "FLOW_PIN",
-    "FIREBASE_MESSAGING_API_KEY"
+    "FIREBASE_MESSAGING_API_KEY",
+    "GITHUB_API_KEY"
   ],
   "connectors": [
     "github",
@@ -43,10 +44,28 @@
     "Destination application URL"
   ],
   "restore_notes": [
-    "Clean source repository excludes full customer database exports and historical data migrations",
-    "Review schema SQL in docs/schema with destination tools; never overwrite generated destination migrations",
-    "data/backup contains only catalog test fixtures, not a full runtime database",
-    "Media pointers require supported transfer in Lovable and materialization for Hostinger",
-    "External service authorization and secret values are not included"
+    "docs/data/latest contains the owner-provided 29-table CSV snapshot (5499 rows), not auth accounts or private storage.",
+    "Historical migration records and CSV snapshots must be reviewed against the destination before application.",
+    "data/backup contains historical test fixtures, not current pricing seed data.",
+    "Application media is source-controlled in public/media; remote catalogue files remain at the approved source.",
+    "Complete current database/accounts require the official Cloud export; storage and provider settings remain separate.",
+    "External service credentials and connections do not transfer in Git sync."
+  ],
+  "setup_order": [
+    "source_and_local_media",
+    "destination_cloud_schema",
+    "reviewed_insert_only_data_restore",
+    "generate_internal_session_secrets_securely",
+    "secure_admin_password_setup",
+    "core_ui_quote_pdf_verification",
+    "external_provider_secret_cards_last",
+    "publish_then_verify_bot_cutover"
+  ],
+  "external_cards_timing": "Requested by the importing assistant after core verification; not automatically guaranteed by code.",
+  "security_rules": [
+    "Never commit secret values or default passwords.",
+    "Never generate session secrets at runtime or store them in app_settings.",
+    "Missing provider credentials disable that integration, not the stored records.",
+    "Never replace a protected endpoint with an unauthenticated setup endpoint."
   ]
 }

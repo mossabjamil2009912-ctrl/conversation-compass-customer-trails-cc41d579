@@ -25,7 +25,7 @@ import { findCatalogFile, findProductSpecifications } from "@/lib/catalogs.funct
 import { useBackLayer } from "@/lib/use-back-layer";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import { fixVoiceText } from "@/lib/voice-fix";
 import { spokenText, pickMaleVoice } from "@/lib/speech-voice";

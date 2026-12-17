@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Music2, Play, VolumeX } from "lucide-react";
 import { useNocPresentationValue } from "./NocPresentationSync";
-import tech from "@/assets/noc-tech-pulse.mp3.asset.json";
-import epic from "@/assets/noc-epic-energy.mp3.asset.json";
-import synthwave from "@/assets/noc-synthwave.mp3.asset.json";
+import tech from "@/assets/noc-tech-pulse.mp3.local.json";
+import epic from "@/assets/noc-epic-energy.mp3.local.json";
+import synthwave from "@/assets/noc-synthwave.mp3.local.json";
 
 const tracks = {
   tech: { label: "إلكتروني تقني", url: tech.url },

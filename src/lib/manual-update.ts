@@ -1,5 +1,5 @@
 // Manual Capacitor update: reads {serviceUrl}/app-updates/latest.json and applies a newer zip bundle.
-import { DEFAULT_FRONTEND_URL, FRONTEND_ALIAS_HOSTS } from "./server-url-rules";
+import { DEFAULT_FRONTEND_URL, FRONTEND_ALIAS_HOSTS, deploymentFrontendUrl } from "./server-url-rules";
 export const SERVICE_URL_KEY = "service-url";
 export const DEFAULT_SERVICE_URL = DEFAULT_FRONTEND_URL;
 export const LOCAL_VERSION_KEY = "bundle-version";
@@ -24,15 +24,17 @@ export function normalizeServiceUrl(u: string): string {
 }
 
 export function getServiceUrl(): string {
+  const current = deploymentFrontendUrl(window.location.origin);
   const saved = localStorage.getItem(SERVICE_URL_KEY);
-  if (!saved) return DEFAULT_SERVICE_URL;
+  if (!saved) return current;
   try {
-    if (FRONTEND_ALIAS_HOSTS.includes(new URL(saved).host)) {
-      localStorage.setItem(SERVICE_URL_KEY, DEFAULT_SERVICE_URL);
-      return DEFAULT_SERVICE_URL;
+    if (FRONTEND_ALIAS_HOSTS.includes(new URL(saved).host) ||
+        (saved === DEFAULT_SERVICE_URL && current !== DEFAULT_SERVICE_URL)) {
+      localStorage.setItem(SERVICE_URL_KEY, current);
+      return current;
     }
   } catch {
-    return DEFAULT_SERVICE_URL;
+    return current;
   }
   return saved;
 }

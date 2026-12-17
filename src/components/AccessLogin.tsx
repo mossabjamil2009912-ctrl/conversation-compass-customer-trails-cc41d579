@@ -18,7 +18,7 @@ import { sectionLabels, type CrmSection } from "@/lib/crm-sections";
 import { FrontendRedirect } from "@/components/FrontendRedirect";
 import { loginAccess } from "@/lib/quote-access.functions";
 import { UserLoginForm } from "@/components/UserLoginForm";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 import { enterRememberedAdmin, rememberedAdmin } from "@/lib/remembered-admin";
 import { markCustomerPathFromApp } from "@/lib/customer-path";

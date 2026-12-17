@@ -1,0 +1,1819 @@
+{
+  "acts_engineers": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "reject_reason": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "email": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "photo_url": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "specialty": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "university": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "grad_year": {
+      "type": "integer",
+      "nullable": true,
+      "generated": false
+    },
+    "qualifications": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "skills": {
+      "type": "ARRAY",
+      "nullable": false,
+      "generated": false
+    },
+    "tools": {
+      "type": "ARRAY",
+      "nullable": false,
+      "generated": false
+    },
+    "services": {
+      "type": "ARRAY",
+      "nullable": false,
+      "generated": false
+    },
+    "years_exp": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "projects": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "governorate": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "bio": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "added_via": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "extra_locations": {
+      "type": "ARRAY",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "acts_options": {
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "value": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "acts_review_reports": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "review_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "reason": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "resolved": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "acts_reviews": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "request_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "engineer_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "rating": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "quality": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "punctuality": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "professionalism": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "responsiveness": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "comment": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "reviewer_name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "hidden": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "acts_service_requests": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "engineer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "service": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "governorate": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "location": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "description": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "attachments": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "admin_notes": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "review_token": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "completed_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "app_settings": {
+    "key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "value": {
+      "type": "numeric",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "text_value": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "assistant_quote_sessions": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "state": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "facts": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "quote_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "conversation_context": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "revision_key": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "assistant_study_requests": {
+    "code": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "session_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "storage_path": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "ready": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "recipient": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "inbound_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "send_after": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "provider_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "error": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "bot_button_locks": {
+    "context_id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "choice": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "bot_steps": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "trigger_key": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "trigger_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "trigger_title": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "section": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "body": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "list_button": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "options": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "active": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "bot_texts": {
+    "key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "msg_key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "section": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "place": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "sort": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "original": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "value": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "btn_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "btn_desc": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "desc_value": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalog_categories": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalog_chunks": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "catalog_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "page": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "content": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "fts": {
+      "type": "tsvector",
+      "nullable": true,
+      "generated": true
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalog_items": {
+    "key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "category": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "category_title": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "unit": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "price": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "label": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "pdf_url": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "specs": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "active": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "sort": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "auto_rules": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalog_profiles": {
+    "catalog_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "summary_ar": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "summary_en": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "specs": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalog_sync_skips": {
+    "source_id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "source_rev": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "reason": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "catalogs": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "title": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "description": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "keywords": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "category_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "language": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "file_path": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "cover_path": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "page_count": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "file_sha256": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "source_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "source_rev": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "customer_push_tokens": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "token": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "customers": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "notes": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "system": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "last_message": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "stage": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "unread": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "last_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "bot_paused": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "deleted_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "hidden_before": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "app_chat": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "support_mode": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "messages": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "direction": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "text": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "file_name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "media_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "media_url": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "mime": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "monitored_systems": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "brand": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "station_id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "serial": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "expected_daily_kwh": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "tariff_per_kwh": {
+      "type": "numeric",
+      "nullable": false,
+      "generated": false
+    },
+    "active": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "last_seen_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "sms_alerts": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "weekly_report": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "noc_presentations": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "settings": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "notifications": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "payload": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "orders": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "amount": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "details": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "invoice_no": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "method": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "decided_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "orders_legacy": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "payload": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "preset_reports": {
+    "preset_title": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "path": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "file_name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "updated_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "quotes": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "quote_no": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "customer_name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "items": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "total": {
+      "type": "numeric",
+      "nullable": false,
+      "generated": false
+    },
+    "notes": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "created_by_team_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "created_via": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "report_requests": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "system_label": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "sent_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "file_path": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "file_name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "lat": {
+      "type": "double precision",
+      "nullable": true,
+      "generated": false
+    },
+    "lon": {
+      "type": "double precision",
+      "nullable": true,
+      "generated": false
+    },
+    "tilt": {
+      "type": "double precision",
+      "nullable": true,
+      "generated": false
+    },
+    "azimuth": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "loads": {
+      "type": "jsonb",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "station_noc_metadata": {
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "vital": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "hidden": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "station_portal_links": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "payload": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "token_hash": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "expires_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "revoked_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "station_reports": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "payload": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "week_end": {
+      "type": "date",
+      "nullable": false,
+      "generated": false
+    },
+    "code": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "snapshot": {
+      "type": "jsonb",
+      "nullable": false,
+      "generated": false
+    },
+    "expires_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "station_sms": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "event_key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "body": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "attempts": {
+      "type": "integer",
+      "nullable": false,
+      "generated": false
+    },
+    "error": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "next_attempt_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "study_sms": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "code": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "customer": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "error": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "send_after": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "support_devices": {
+    "device_id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "support_tickets": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "ticket_no": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "customer_id": {
+      "type": "uuid",
+      "nullable": true,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "city": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "device": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "issue_type": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "description": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "media_id": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "media_type": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "status": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "assigned_to": {
+      "type": "text",
+      "nullable": true,
+      "generated": false
+    },
+    "resolved_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "system_alerts": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "kind": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "detail": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "opened_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "resolved_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "system_daily": {
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "day": {
+      "type": "date",
+      "nullable": false,
+      "generated": false
+    },
+    "pv_kwh": {
+      "type": "numeric",
+      "nullable": false,
+      "generated": false
+    },
+    "expected_kwh": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "empty_at": {
+      "type": "timestamp with time zone",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "system_readings": {
+    "id": {
+      "type": "bigint",
+      "nullable": false,
+      "generated": false
+    },
+    "system_id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "ts": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    },
+    "pv_kw": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "load_kw": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "grid_kw": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "soc": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "battery_v": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "day_pv_kwh": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    },
+    "fault_codes": {
+      "type": "ARRAY",
+      "nullable": false,
+      "generated": false
+    },
+    "battery_kw": {
+      "type": "numeric",
+      "nullable": true,
+      "generated": false
+    }
+  },
+  "telemetry_poll_state": {
+    "id": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "last_polled_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "telemetry_request_state": {
+    "key": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "next_allowed_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  },
+  "user_team": {
+    "id": {
+      "type": "uuid",
+      "nullable": false,
+      "generated": false
+    },
+    "name": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "phone": {
+      "type": "text",
+      "nullable": false,
+      "generated": false
+    },
+    "active": {
+      "type": "boolean",
+      "nullable": false,
+      "generated": false
+    },
+    "created_at": {
+      "type": "timestamp with time zone",
+      "nullable": false,
+      "generated": false
+    }
+  }
+}

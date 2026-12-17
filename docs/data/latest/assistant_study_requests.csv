@@ -1,0 +1,8 @@
+code;session_id;storage_path;ready;recipient;inbound_id;send_after;status;provider_id;error;created_at
+ACT-X7J55SCDK5;606d349c-17d2-4ec6-9c04-ef0391243d61;assistant/ACT-X7J55SCDK5/system.pdf;true;;;;awaiting_code;;;2026-12-16 19:50:10.850299+00
+ACT-SSHLBDXKWB;3e5de866-f6c4-4482-8f48-683e130c31d2;assistant/ACT-SSHLBDXKWB/system.pdf;true;;;;awaiting_code;;;2026-12-16 19:56:06.383252+00
+ACT-2NGJ4V7KMM;76829c52-1894-4d20-b384-49c727ee8caf;assistant/ACT-2NGJ4V7KMM/system.pdf;false;;;;awaiting_code;;;2026-12-16 20:14:06.116133+00
+ACT-BNGG4XDG6H;530b32a6-a2c0-4e0a-8d86-55399ce0e338;assistant/ACT-BNGG4XDG6H/system.pdf;false;;;;awaiting_code;;;2026-12-16 20:57:42.051345+00
+ACT-G8RZHGERYT;fba4378d-620f-4936-a808-490a6f3a7b94;assistant/ACT-G8RZHGERYT/system.pdf;true;;;;awaiting_code;;;2026-12-16 21:08:40.580982+00
+ACT-87N5GX3M23;e8913e5b-e208-43b4-9e0b-d5a752da08d0;assistant/ACT-87N5GX3M23/system.pdf;true;;;;awaiting_code;;;2026-12-16 21:09:40.549428+00
+ACT-SG67A3KJEH;b5915d64-a55d-4105-bd7e-2c797dcf0450;assistant/ACT-SG67A3KJEH/system.pdf;true;;;;awaiting_code;;;2026-12-16 21:38:22.597209+00

@@ -108,7 +108,7 @@ import {
 } from "@/lib/extra-bundles";
 import { SYS_PICK, isSoon, soonNotice } from "@/lib/quote-systems";
 import { MedicalFlow } from "@/components/MedicalFlow";
-import logoCleanAsset from "@/assets/actes-logo-clean.png.asset.json";
+import logoCleanAsset from "@/assets/actes-logo-clean.png.local.json";
 const logoClean = logoCleanAsset.url;
 import { Button } from "@/components/ui/button";
 import { normalizeYemeniPhone } from "@/lib/study-sms";

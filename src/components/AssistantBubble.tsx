@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import logoCleanAsset from "@/assets/actes-logo-clean.png.asset.json";
+import logoCleanAsset from "@/assets/actes-logo-clean.png.local.json";
 const logoClean = logoCleanAsset.url;
 import { useCustomerMode } from "@/lib/customer-mode";
 import { CatalogAssistant, OPEN_ASSISTANT_EVENT } from "@/components/catalogs/CatalogAssistant";

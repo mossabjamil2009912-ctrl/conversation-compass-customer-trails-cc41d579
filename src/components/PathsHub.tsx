@@ -6,7 +6,7 @@ import { CustomerExperience } from "@/components/CustomerExperience";
 import { CustomerQuotes } from "@/components/CustomerQuotes";
 import { UserTeamDialog } from "@/components/UserTeamDialog";
 import { useBackLayer } from "@/lib/use-back-layer";
-import logoAsset from "@/assets/actes-logo.png.asset.json";
+import logoAsset from "@/assets/actes-logo.png.local.json";
 const logo = logoAsset.url;
 
 type HubView = "adminQuotes" | "customerQuotes" | "customerSettings" | "team" | "monitoring";

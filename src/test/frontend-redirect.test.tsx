@@ -34,6 +34,15 @@ it("keeps preview visits on the preview rather than moving them to production", 
   expect(screen.queryByText("جارٍ تنزيل التطبيق من الرابط الجديد")).toBeNull();
 });
 
+it("never redirects an imported deployment to the source's saved frontend", () => {
+  vi.stubGlobal("location", new URL("https://customer-conversation-atlas.lovable.app"));
+  localStorage.setItem("actes_frontend_url", DEFAULT_FRONTEND_URL);
+  render(<FrontendRedirect />);
+  expect(api.getFrontendUrl).not.toHaveBeenCalled();
+  expect(screen.queryByText("جارٍ تنزيل التطبيق من الرابط الجديد")).toBeNull();
+  expect(document.querySelector("iframe")).toBeNull();
+});
+
 it("moves a legacy visit to production instead of its stale saved preview", () => {
   vi.stubGlobal("location", new URL("https://actes-crm.lovable.app"));
   localStorage.setItem("actes_frontend_url", preview);

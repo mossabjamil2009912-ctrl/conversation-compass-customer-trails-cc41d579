@@ -1,9 +1,22 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_FRONTEND_URL, FRONTEND_ALIAS_HOSTS, LEGACY_FRONTEND_HOSTS, resolveFrontendUrl } from "../lib/server-url-rules";
 import { DEFAULT_SERVICE_URL, getServiceUrl, SERVICE_URL_KEY } from "../lib/manual-update";
 
 describe("Published service address", () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    vi.stubGlobal("location", new URL(DEFAULT_FRONTEND_URL));
+  });
+  afterEach(() => vi.unstubAllGlobals());
+  it("keeps a new deployment independent of the imported source service", () => {
+    const destination = "https://customer-conversation-atlas.lovable.app";
+    vi.stubGlobal("location", new URL(destination));
+    expect(getServiceUrl()).toBe(destination);
+    localStorage.setItem(SERVICE_URL_KEY, DEFAULT_SERVICE_URL);
+    expect(getServiceUrl()).toBe(destination);
+    localStorage.setItem(SERVICE_URL_KEY, "https://custom.example.org");
+    expect(getServiceUrl()).toBe("https://custom.example.org");
+  });
   it("uses this project's host for the app and updates", () => {
     expect(DEFAULT_FRONTEND_URL).toBe("https://conversation-compass-customer-trails.lovable.app");
     expect(LEGACY_FRONTEND_HOSTS).not.toContain(new URL(DEFAULT_FRONTEND_URL).host);

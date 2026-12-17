@@ -1,8 +1,8 @@
 import type { Line } from "./quote-calculations";
-import headerAsset from "../../public/quote-header.jpg.asset.json";
-import qrAsset from "../../public/quote-qr.jpg.asset.json";
-import arabicAsset from "../../public/fonts/cairo-ar.woff2.asset.json";
-import latinAsset from "../../public/fonts/cairo-la.woff2.asset.json";
+import headerAsset from "../../public/quote-header.jpg.local.json";
+import qrAsset from "../../public/quote-qr.jpg.local.json";
+import arabicAsset from "../../public/fonts/cairo-ar.woff2.local.json";
+import latinAsset from "../../public/fonts/cairo-la.woff2.local.json";
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 

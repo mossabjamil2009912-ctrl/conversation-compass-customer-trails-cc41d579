@@ -114,7 +114,7 @@ export function FrontendRedirect() {
         dir="rtl"
         className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-ink p-6 text-center text-ink-foreground"
       >
-        <img src="/__l5e/assets-v1/dfdd17af-82b3-4828-beb2-e0a3e217f448/icon-192.png" alt="ACTES" className="h-24 w-24 rounded-2xl" />
+        <img src="/media/icon-192.png" alt="ACTES" className="h-24 w-24 rounded-2xl" />
         <p className="text-lg font-bold">جارٍ تنزيل التطبيق من الرابط الجديد</p>
         <p dir="ltr" className="font-mono text-xs opacity-70">
           {target}
